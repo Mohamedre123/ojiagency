@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0820">
+  <meta name="color-scheme" content="dark">
+  <title>طلب عرض سعر – OJI Agency</title>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/premium-theme.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css">
+</head>
+<body>
+
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+  <div class="bg-aurora"></div>
+
+  <nav class="main-nav">
+    <a href="../index.html" class="nav-logo"><img src="../assets/images/Untitled (1).png" alt="OJI Logo"></a>
+    <ul class="nav-menu">
+      <li><a href="../index.html">الرئيسية</a></li>
+      <li class="dropdown">
+        <a href="#">خدماتنا <svg width="12" height="12" viewBox="0 0 12 12" fill="none" style="vertical-align:middle;margin-right:4px"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="dropdown-panel">
+          <a href="digital-marketing.html">📈 التسويق الإلكتروني</a>
+          <a href="real-estate-marketing.html">🏢 التسويق العقاري</a>
+          <a href="restaurant-marketing.html">🍽️ تسويق المطاعم والكافيهات</a>
+          <a href="medical-marketing.html">🏥 تسويق العيادات والمراكز الطبية</a>
+        </div>
+      </li>
+      <li><a href="../index.html#packages">الباقات</a></li>
+      <li><a href="../index.html#testimonials">شركاؤنا</a></li>
+      <li><a href="portfolio.html">أعمالنا</a></li>
+      <li><a href="contact.html">تواصل</a></li>
+      <li><a href="quote.html" class="active">عرض سعر</a></li>
+    </ul>
+    <a href="https://wa.me/966576913063" class="nav-cta">💬 استشارة مجانية</a>
+    <button class="hamburger" aria-label="فتح القائمة"><span></span><span></span><span></span></button>
+  </nav>
+
+  <div class="page-hero page-wrapper">
+    <div class="breadcrumb">
+      <a href="../index.html">الرئيسية</a>
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 3L5 7l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>طلب عرض سعر</span>
+    </div>
+    <div class="section-eyebrow" style="margin-bottom:1rem">عرض سعر مجاني</div>
+    <h1 data-aos="fade-up">اطلب عرض سعرك<br><span class="grad-text">الآن</span></h1>
+    <p data-aos="fade-up" data-aos-delay="100">نحن هنا لمساعدتك في بناء استراتيجية تسويقية متكاملة تضمن لك التفوق والنمو.</p>
+  </div>
+
+  <div class="page-body page-wrapper">
+    <section>
+      <div class="form-layout">
+
+        <!-- Why OJI Panel -->
+        <div class="form-panel" data-aos="fade-left">
+          <h2>لماذا تختار OJI؟</h2>
+          <p>نحن لا نقدم مجرد خدمات، بل نصنع قصص نجاح ملهمة لشركائنا.</p>
+          <br>
+          <div class="info-item">
+            <div class="info-icon">🎯</div>
+            <div class="info-text">
+              <strong>استهداف دقيق</strong>
+              <span>نصل لجمهورك المثالي بأقل التكاليف.</span>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">📊</div>
+            <div class="info-text">
+              <strong>نتائج ملموسة</strong>
+              <span>تقارير دورية توضح نمو مشروعك.</span>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">💡</div>
+            <div class="info-text">
+              <strong>إبداع بلا حدود</strong>
+              <span>أفكار خارج الصندوق تميزك عن المنافسين.</span>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">🤝</div>
+            <div class="info-text">
+              <strong>شراكة حقيقية</strong>
+              <span>نجاحك هو نجاحنا، نبني معاً.</span>
+            </div>
+          </div>
+
+          <div style="margin-top:2.5rem;text-align:center;">
+            <img src="../assets/images/Untitled (1).png" alt="OJI Logo" style="height:50px;opacity:.4;filter:drop-shadow(0 0 20px var(--brand))">
+          </div>
+        </div>
+
+        <!-- Quote Form -->
+        <div class="form-panel accent" data-aos="fade-right">
+          <h2>بيانات طلب عرض السعر</h2>
+          <p>يرجى ملء النموذج وسنتواصل معك فوراً عبر الواتساب.</p>
+
+          <form id="quoteForm" onsubmit="sendQuoteWA(event)">
+            <div class="form-group">
+              <label class="form-label" for="qName">الاسم الكريم <span style="color:#f87171">*</span></label>
+              <input type="text" id="qName" class="form-input" placeholder="أدخل اسمك بالكامل" required>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="qPhone">رقم التواصل <span style="color:#f87171">*</span></label>
+                <input type="tel" id="qPhone" class="form-input" placeholder="رقم الهاتف" required style="direction:ltr;text-align:right">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="qEmail">البريد الإلكتروني <span style="color:#f87171">*</span></label>
+                <input type="email" id="qEmail" class="form-input" placeholder="example@mail.com" required style="direction:ltr;text-align:right">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="qLink">رابط الموقع / السوشيال ميديا <span style="color:#f87171">*</span></label>
+              <input type="text" id="qLink" class="form-input" placeholder="أدخل الرابط هنا" required style="direction:ltr;text-align:right">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="qProblem">المشكلة أو الأهداف <span style="color:#f87171">*</span></label>
+              <textarea id="qProblem" class="form-input" placeholder="اشرح لنا التحديات التي تواجهها في مشروعك..." required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">اطلب عرض سعر الآن 🚀</button>
+          </form>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <footer class="site-footer page-wrapper">
+    <div class="footer-grid">
+      <div class="footer-brand-col">
+        <img src="../assets/images/Untitled (1).png" alt="OJI Logo">
+        <p>وكالة OJI الرائدة في التسويق الرقمي بلمسة إبداعية مبنية على البيانات لنجاح مستدام.</p>
+      </div>
+      <div class="footer-col">
+        <h4>خدماتنا</h4>
+        <ul>
+          <li><a href="digital-marketing.html">التسويق الإلكتروني</a></li>
+          <li><a href="real-estate-marketing.html">التسويق العقاري</a></li>
+          <li><a href="restaurant-marketing.html">تسويق المطاعم</a></li>
+          <li><a href="medical-marketing.html">تسويق العيادات</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>أنظمتنا</h4>
+        <ul>
+          <li><a href="oji-brain.html">🧠 Oji Brain</a></li>
+          <li><a href="oji-builder.html">⚡ Oji Builder</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>روابط سريعة</h4>
+        <ul>
+          <li><a href="portfolio.html">أعمالنا</a></li>
+          <li><a href="contact.html">تواصل معنا</a></li>
+          <li><a href="../index.html#packages">الباقات</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 OJI Digital Marketing Agency. صُنع بشغف 💜</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script src="../assets/js/premium-interactions.js"></script>
+  <script>
+    function sendQuoteWA(e) {
+      e.preventDefault();
+      const name    = document.getElementById('qName').value.trim();
+      const phone   = document.getElementById('qPhone').value.trim();
+      const email   = document.getElementById('qEmail').value.trim();
+      const link    = document.getElementById('qLink').value.trim();
+      const problem = document.getElementById('qProblem').value.trim();
+      if (!name||!phone||!email||!link||!problem) { alert('يرجى ملء كافة الحقول المطلوبة.'); return; }
+      const msg = `السلام عليكم،\nأرغب في طلب عرض سعر:\n\n*الاسم:* ${name}\n*رقم التواصل:* ${phone}\n*الإيميل:* ${email}\n*رابط الموقع/السوشيال:* ${link}\n*المشكلة/الأهداف:*\n${problem}`;
+      window.open(`https://wa.me/966576913063?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+  </script>
+</body>
+</html>

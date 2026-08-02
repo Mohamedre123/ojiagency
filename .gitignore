@@ -1,0 +1,10 @@
+# OS / editor
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.swp
+
+# Local tooling
+.claude/
+assets/.claude/
+node_modules/

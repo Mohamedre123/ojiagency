@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0d0820">
+<meta name="color-scheme" content="dark">
+<title>اكتشف باقتك المثالية – OJI Agency</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<!-- Main site theme (handles body bg, nav, cursor, particles, mobile sidebar) -->
+<link rel="stylesheet" href="../assets/css/premium-theme.css">
+<style>
+  /* ── Quiz-page-specific overrides & components ── */
+  :root {
+    --purple:       var(--brand);
+    --purple-light: var(--brand-light);
+    --purple-dark:  var(--brand-dark);
+    --purple-glow:  var(--brand-glow);
+    --card:   rgba(255,255,255,0.04);
+    --muted:  #9b8ab0;
+    --gold:   #f59e0b;
+  }
+
+  /* All quiz content sits above the canvas layer */
+  .quiz-page-content { position: relative; z-index: 1; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 140px 24px 80px;
+    position: relative;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 20px;
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    font-size: 13px;
+    color: var(--brand-light);
+    background: rgba(106,27,154,0.1);
+    margin-bottom: 32px;
+    animation: fadeInDown 0.8s ease both;
+  }
+
+  .badge-dot {
+    width: 8px; height: 8px;
+    background: var(--brand-light);
+    border-radius: 50%;
+    animation: dot-pulse 2s infinite;
+  }
+  @keyframes dot-pulse {
+    0%,100% { opacity:1; transform:scale(1); }
+    50%      { opacity:0.5; transform:scale(1.4); }
+  }
+
+  .hero h1 {
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    animation: fadeInDown 0.9s 0.1s ease both;
+    color: #fff;
+  }
+
+  .hero h1 .highlight {
+    background: linear-gradient(135deg, #A64AC9, #6A1B9A, #c084fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero > p {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 560px;
+    line-height: 1.8;
+    margin-bottom: 40px;
+    animation: fadeInDown 1s 0.2s ease both;
+    font-weight: 400;
+  }
+
+  .hero-cta-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeInDown 1s 0.3s ease both;
+  }
+
+  .btn-hero {
+    padding: 16px 36px;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 800;
+    font-family: 'Alexandria', sans-serif;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    transition: all 0.3s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-hero-primary {
+    background: linear-gradient(135deg, #3B0D4F, #6A1B9A, #A64AC9);
+    background-size: 200% 200%;
+    animation: btn-grad 4s ease infinite;
+    color: #fff;
+    box-shadow: 0 8px 32px rgba(106,27,154,0.45);
+  }
+  @keyframes btn-grad {
+    0%,100% { background-position: 0% 50%; }
+    50%      { background-position: 100% 50%; }
+  }
+  .btn-hero-primary:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(106,27,154,0.6); }
+  .btn-hero-ghost {
+    background: rgba(255,255,255,0.07);
+    color: var(--text);
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+  .btn-hero-ghost:hover { background: rgba(255,255,255,0.12); }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    margin-top: 72px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeInUp 1s 0.5s ease both;
+  }
+  .h-stat { text-align: center; }
+  .h-stat-num {
+    font-size: 2.2rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #A64AC9, #6A1B9A);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .h-stat-label { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+
+  /* ── SECTION HEADER ── */
+  .section-header { text-align: center; margin-bottom: 56px; }
+  .section-tag {
+    display: inline-block;
+    padding: 6px 18px;
+    border-radius: 50px;
+    border: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--brand-light);
+    margin-bottom: 16px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .section-header h2 {
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    font-weight: 900;
+    margin-bottom: 12px;
+    color: #fff;
+  }
+  .section-header p { color: var(--muted); font-size: 1rem; }
+
+  /* ── QUIZ SECTION ── */
+  .quiz-section {
+    padding: 100px 24px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .quiz-card {
+    background: linear-gradient(135deg, rgba(106,27,154,0.1), rgba(13,8,32,0.9));
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    padding: 52px 48px;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(12px);
+  }
+  .quiz-card::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(106,27,154,0.2), transparent 70%);
+    pointer-events: none;
+  }
+
+  .quiz-progress { display: flex; gap: 8px; margin-bottom: 40px; }
+  .quiz-step-dot {
+    height: 4px; flex: 1;
+    border-radius: 2px;
+    background: rgba(255,255,255,0.1);
+    transition: background 0.4s;
+  }
+  .quiz-step-dot.active { background: linear-gradient(90deg, var(--brand), var(--brand-light)); }
+  .quiz-step-dot.done  { background: var(--brand); }
+
+  .quiz-question { font-size: 1.4rem; font-weight: 800; margin-bottom: 8px; color: #fff; }
+  .quiz-sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 32px; }
+
+  .quiz-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+  .quiz-option {
+    padding: 20px;
+    border: 1.5px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.25s;
+    background: rgba(255,255,255,0.03);
+    text-align: center;
+  }
+  .quiz-option:hover { border-color: var(--brand-light); background: rgba(106,27,154,0.12); transform: translateY(-2px); }
+  .quiz-option.selected {
+    border-color: var(--brand-light);
+    background: rgba(106,27,154,0.2);
+    box-shadow: 0 0 0 1px var(--brand-light);
+  }
+  .quiz-option .opt-icon { font-size: 2rem; margin-bottom: 10px; }
+  .quiz-option .opt-label { font-weight: 700; font-size: 0.95rem; color: #fff; }
+  .quiz-option .opt-desc { color: var(--muted); font-size: 0.78rem; margin-top: 4px; }
+
+  .quiz-nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .quiz-counter { color: var(--muted); font-size: 0.85rem; }
+
+  .quiz-next-btn {
+    padding: 12px 28px;
+    background: linear-gradient(135deg, var(--brand), var(--brand-light));
+    border: none;
+    border-radius: 50px;
+    color: #fff;
+    font-family: 'Alexandria', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 18px var(--brand-glow);
+  }
+  .quiz-next-btn:hover { transform: translateY(-2px); }
+  .quiz-next-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+  .result-section { display: none; }
+
+  .result-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 20px;
+    background: rgba(106,27,154,0.15);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    font-size: 13px;
+    color: var(--brand-light);
+    margin-bottom: 20px;
+  }
+  .result-hero { text-align: center; margin-bottom: 48px; }
+
+  .recommended-card {
+    background: linear-gradient(135deg, rgba(106,27,154,0.18), rgba(166,74,201,0.08));
+    border: 2px solid var(--brand-light);
+    border-radius: 24px;
+    padding: 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 60px rgba(106,27,154,0.25);
+    margin-bottom: 40px;
+    animation: scaleIn 0.5s ease both;
+  }
+  @keyframes scaleIn {
+    from { transform: scale(0.92); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+  }
+  .recommended-card::before {
+    content: '';
+    position: absolute;
+    top: -80px; left: 50%;
+    transform: translateX(-50%);
+    width: 240px; height: 240px;
+    background: radial-gradient(circle, rgba(106,27,154,0.3), transparent 70%);
+    pointer-events: none;
+  }
+
+  .rec-badge {
+    position: absolute; top: 20px; left: 20px;
+    background: linear-gradient(135deg, var(--brand), var(--brand-light));
+    color: #fff;
+    font-size: 11px; font-weight: 700;
+    padding: 6px 14px; border-radius: 50px;
+  }
+  .rec-name { font-size: 1.8rem; font-weight: 900; margin-bottom: 8px; color: #fff; }
+  .rec-desc { color: var(--muted); margin-bottom: 24px; font-size: 0.95rem; }
+  .rec-price {
+    display: flex; align-items: baseline; justify-content: center;
+    gap: 10px; margin-bottom: 8px;
+  }
+  .rec-price-main { font-size: 3rem; font-weight: 900; color: var(--brand-light); }
+  .rec-price-unit { color: var(--muted); font-size: 0.9rem; }
+  .rec-price-old { text-decoration: line-through; color: var(--muted); font-size: 1.1rem; }
+  .rec-discount {
+    display: inline-block;
+    background: rgba(245,158,11,0.15);
+    color: var(--gold);
+    border: 1px solid rgba(245,158,11,0.3);
+    border-radius: 50px;
+    font-size: 12px; font-weight: 700;
+    padding: 4px 14px; margin-bottom: 28px;
+  }
+  .rec-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px; text-align: right; margin-bottom: 32px;
+  }
+  .rec-feature {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 0.88rem; color: var(--text);
+  }
+  .rec-feature .chk {
+    width: 20px; height: 20px;
+    background: rgba(106,27,154,0.2);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--brand-light); font-size: 11px; flex-shrink: 0;
+  }
+
+  /* ── COMPARE PACKAGES ── */
+  .compare-section { padding: 80px 24px; max-width: 1200px; margin: 0 auto; }
+
+  .q-packages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px; margin-top: 48px;
+  }
+  .q-pkg-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 24px;
+    padding: 36px 28px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(8px);
+  }
+  .q-pkg-card:hover { transform: translateY(-6px); border-color: var(--border); box-shadow: 0 20px 60px rgba(106,27,154,0.18); }
+  .q-pkg-card.featured {
+    border-color: var(--brand-light);
+    background: linear-gradient(135deg, rgba(106,27,154,0.14), rgba(166,74,201,0.06));
+    box-shadow: 0 0 40px rgba(106,27,154,0.18);
+  }
+  .q-pkg-card.gold-pkg {
+    border-color: rgba(245,158,11,0.4);
+    background: linear-gradient(135deg, rgba(245,158,11,0.06), rgba(13,8,32,0.9));
+  }
+  .q-pkg-badge {
+    position: absolute; top: 20px; left: 20px;
+    font-size: 11px; font-weight: 700;
+    padding: 5px 12px; border-radius: 50px;
+  }
+  .q-pkg-badge.popular { background: linear-gradient(135deg, var(--brand), var(--brand-light)); color:#fff; }
+  .q-pkg-badge.gold-badge { background: linear-gradient(135deg, #f59e0b, #fbbf24); color:#000; }
+
+  .q-pkg-name { font-size: 1.2rem; font-weight: 800; margin-bottom: 6px; color: #fff; }
+  .q-pkg-target { font-size: 0.8rem; color: var(--muted); margin-bottom: 20px; }
+  .q-pkg-price-wrap { margin-bottom: 24px; }
+  .q-pkg-price-old { font-size: 0.85rem; color: var(--muted); text-decoration: line-through; }
+  .q-pkg-price-main {
+    font-size: 2.2rem; font-weight: 900;
+    background: linear-gradient(135deg, var(--brand-light), #c084fc);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .q-pkg-card.gold-pkg .q-pkg-price-main {
+    background: linear-gradient(135deg, #f59e0b, #fbbf24);
+    -webkit-background-clip: text; background-clip: text;
+  }
+  .q-pkg-price-note { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+  .q-pkg-divider { height: 1px; background: rgba(255,255,255,0.07); margin: 20px 0; }
+  .q-pkg-features { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+  .q-pkg-features li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.85rem; color: var(--text); }
+  .q-pkg-features li .chk {
+    width: 18px; height: 18px;
+    background: rgba(106,27,154,0.2);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--brand-light); font-size: 10px; flex-shrink: 0; margin-top: 2px;
+  }
+  .q-pkg-card.gold-pkg .q-pkg-features li .chk { background: rgba(245,158,11,0.15); color: var(--gold); }
+
+  .btn-q-pkg {
+    width: 100%; padding: 14px;
+    border-radius: 50px; border: none;
+    font-family: 'Alexandria', sans-serif;
+    font-size: 0.95rem; font-weight: 700;
+    cursor: pointer; transition: all 0.3s;
+    text-decoration: none; display: block; text-align: center;
+  }
+  .btn-q-outline {
+    background: rgba(106,27,154,0.12);
+    color: var(--brand-light);
+    border: 1px solid var(--border);
+  }
+  .btn-q-outline:hover { background: rgba(106,27,154,0.22); transform: translateY(-2px); }
+  .btn-q-fill {
+    background: linear-gradient(135deg, var(--brand), var(--brand-light));
+    color: #fff;
+    box-shadow: 0 6px 24px rgba(106,27,154,0.38);
+  }
+  .btn-q-fill:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(106,27,154,0.55); }
+  .btn-q-gold {
+    background: linear-gradient(135deg, #f59e0b, #fbbf24);
+    color: #000; box-shadow: 0 6px 24px rgba(245,158,11,0.3);
+  }
+  .btn-q-gold:hover { transform: translateY(-2px); }
+
+  /* ── WHY OJI ── */
+  .why-section { padding: 80px 24px; max-width: 1100px; margin: 0 auto; }
+  .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+  .why-card {
+    padding: 32px 24px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 20px;
+    transition: all 0.3s;
+    backdrop-filter: blur(6px);
+  }
+  .why-card:hover { border-color: var(--border); transform: translateY(-4px); }
+  .why-icon { font-size: 2rem; margin-bottom: 14px; }
+  .why-card h3 { font-size: 1rem; font-weight: 800; margin-bottom: 8px; color: #fff; }
+  .why-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.7; }
+
+  /* ── CTA ── */
+  .quiz-cta-section { padding: 100px 24px; text-align: center; position: relative; }
+  .cta-glow {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px; height: 300px;
+    background: radial-gradient(ellipse, rgba(106,27,154,0.2), transparent 70%);
+    pointer-events: none;
+  }
+  .quiz-cta-section h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 900; margin-bottom: 16px; color: #fff; }
+  .quiz-cta-section p  { color: var(--muted); margin-bottom: 36px; font-size: 0.95rem; }
+
+  /* ── FOOTER ── */
+  .quiz-footer {
+    border-top: 1px solid rgba(255,255,255,0.07);
+    background: rgba(59,13,79,0.6);
+    backdrop-filter: blur(12px);
+    padding: 32px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .quiz-footer-copy { color: var(--muted); font-size: 0.82rem; }
+  .quiz-footer-links {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .quiz-footer-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 600;
+    transition: color 0.3s;
+  }
+  .quiz-footer-links a:hover { color: var(--brand-light); }
+  .quiz-footer-cta {
+    padding: 10px 22px;
+    background: linear-gradient(135deg, var(--brand), var(--brand-light));
+    border-radius: 50px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: all 0.3s;
+    box-shadow: 0 4px 18px var(--brand-glow);
+  }
+  .quiz-footer-cta:hover { transform: translateY(-2px); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeInDown {
+    from { opacity:0; transform:translateY(-24px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  @keyframes fadeInUp {
+    from { opacity:0; transform:translateY(24px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(36px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .hero { padding: 110px 14px 50px; }
+    .quiz-card { padding: 28px 16px; }
+    .quiz-options { grid-template-columns: 1fr; }
+    .rec-features { grid-template-columns: 1fr; }
+    .quiz-footer { flex-direction: column; text-align: center; padding: 28px 18px; }
+    .hero-stats { gap: 22px; margin-top: 48px; }
+    .hero h1 { font-size: clamp(1.7rem, 8vw, 2.3rem) !important; line-height: 1.35 !important; word-wrap: break-word; }
+    .hero > p { font-size: 0.95rem; padding: 0 4px; }
+    .hero-cta-row { width: 100%; flex-direction: column; align-items: stretch; }
+    .btn-hero { justify-content: center; width: 100%; padding: 14px 22px; font-size: 0.95rem; }
+    .hero-badge { font-size: 12px; padding: 7px 16px; }
+    .h-stat-num { font-size: 1.7rem; }
+    .quiz-section { padding: 60px 14px; }
+    .compare-section { padding: 50px 14px; }
+    .why-section { padding: 50px 14px; }
+    .quiz-cta-section { padding: 60px 16px; }
+    .q-packages-grid { grid-template-columns: 1fr; gap: 18px; }
+    .q-pkg-card { padding: 28px 22px; }
+    .quiz-question { font-size: 1.15rem; }
+    .recommended-card { padding: 28px 18px; }
+    .rec-name { font-size: 1.4rem; }
+    .rec-price-main { font-size: 2.3rem; }
+    .section-header { margin-bottom: 36px; }
+  }
+
+  /* ── MOBILE OVERFLOW + TRANSPARENT SYSTEM NAV AREA ── */
+  html, body { overflow-x: hidden; max-width: 100%; background: #0d0820; }
+  body { background: transparent; }
+  @supports (padding: env(safe-area-inset-bottom)) {
+    body { padding-bottom: env(safe-area-inset-bottom); }
+  }
+  .quiz-page-content { overflow-x: hidden; }
+  .main-nav .hamburger { z-index: 1001; position: relative; }
+  @media (max-width: 900px) {
+    .main-nav .hamburger { display: flex !important; }
+    .main-nav .nav-menu, .main-nav .nav-cta { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Cursor (handled by premium-interactions.js) -->
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+
+  <!-- BG Aurora -->
+  <div class="bg-aurora"></div>
+
+  <!-- ══════════════════ NAVBAR (standard site header) ══════════════════ -->
+  <nav class="main-nav">
+    <a href="../index.html" class="nav-logo">
+      <img src="../assets/images/Untitled (1).png" alt="OJI Agency"
+           onerror="this.style.display='none'">
+    </a>
+
+    <ul class="nav-menu">
+      <li><a href="../index.html">الرئيسية</a></li>
+      <li class="dropdown">
+        <a href="#">خدماتنا
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" style="vertical-align:middle;margin-right:4px">
+            <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <div class="dropdown-panel">
+          <a href="digital-marketing.html">📈 التسويق الإلكتروني</a>
+          <a href="real-estate-marketing.html">🏢 التسويق العقاري</a>
+          <a href="restaurant-marketing.html">🍽️ تسويق المطاعم والكافيهات</a>
+          <a href="medical-marketing.html">🏥 تسويق العيادات والمراكز الطبية</a>
+        </div>
+      </li>
+      <li><a href="../index.html#packages">الباقات</a></li>
+      <li><a href="../index.html#testimonials">شركاؤنا</a></li>
+      <li><a href="portfolio.html">أعمالنا</a></li>
+      <li><a href="contact.html">تواصل</a></li>
+      <li><a href="quote.html">عرض سعر</a></li>
+    </ul>
+
+    <a href="https://wa.me/966576913063" class="nav-cta">💬 استشارة مجانية</a>
+    <button class="hamburger" aria-label="فتح القائمة">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ══════════════════ PAGE CONTENT ══════════════════ -->
+  <div class="quiz-page-content">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      أداة الاختيار الذكي · OJI Agency
+    </div>
+    <h1>
+      اكتشف الباقة<br>
+      <span class="highlight">المثالية لمشروعك</span>
+    </h1>
+    <p>
+      أجب على 4 أسئلة بسيطة وسنرشدك إلى أفضل باقة تناسب مرحلتك وأهدافك — سواء كنت في البداية أو تسعى لرفع مبيعاتك.
+    </p>
+    <div class="hero-cta-row">
+      <button class="btn-hero btn-hero-primary"
+        onclick="document.getElementById('quiz-section').scrollIntoView({behavior:'smooth'})">
+        🎯 ابدأ الاختبار المجاني
+      </button>
+      <a href="#compare" class="btn-hero btn-hero-ghost">عرض جميع الباقات</a>
+    </div>
+    <div class="hero-stats">
+      <div class="h-stat"><div class="h-stat-num" data-target="20">0</div><div class="h-stat-label">عميل سعيد +</div></div>
+      <div class="h-stat"><div class="h-stat-num" data-target="98">0</div><div class="h-stat-label">% معدل الرضا</div></div>
+      <div class="h-stat"><div class="h-stat-num" data-target="400">0</div><div class="h-stat-label">% متوسط زيادة المبيعات</div></div>
+      <div class="h-stat"><div class="h-stat-num" data-target="4">0</div><div class="h-stat-label">سنوات خبرة +</div></div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="quiz-section reveal" id="quiz-section">
+    <div class="section-header">
+      <div class="section-tag">أداة الاختيار الذكي</div>
+      <h2>اعرف باقتك المثالية</h2>
+      <p>4 أسئلة تحدد الخطوة الأنسب لمشروعك</p>
+    </div>
+    <div class="quiz-card">
+      <div class="quiz-progress" id="quiz-progress">
+        <div class="quiz-step-dot active"></div>
+        <div class="quiz-step-dot"></div>
+        <div class="quiz-step-dot"></div>
+        <div class="quiz-step-dot"></div>
+      </div>
+      <div id="quiz-body"></div>
+      <div id="result-section" class="result-section"></div>
+    </div>
+  </section>
+
+  <!-- COMPARE -->
+  <section class="compare-section reveal" id="compare">
+    <div class="section-header">
+      <div class="section-tag">مقارنة الباقات</div>
+      <h2>جميع باقات التسويق الإلكتروني</h2>
+      <p>اختر الباقة التي تناسب تطلعاتك وانطلق مع OJI نحو القمة</p>
+    </div>
+
+    <div class="q-packages-grid">
+      <!-- Basic -->
+      <div class="q-pkg-card reveal">
+        <div class="q-pkg-name">الباقة الأساسية</div>
+        <div class="q-pkg-target">مثالية للمشاريع الناشئة والبداية القوية</div>
+        <div class="q-pkg-price-wrap">
+          <div class="q-pkg-price-old">8,500 ريال</div>
+          <div class="q-pkg-price-main">4,500 <small style="font-size:1rem;color:var(--muted)">ريال</small></div>
+          <div class="q-pkg-price-note">لمدة 3 شهور · خصم 47%</div>
+        </div>
+        <div class="q-pkg-divider"></div>
+        <ul class="q-pkg-features">
+          <li><span class="chk">✓</span> 12 منشور شهري إبداعي</li>
+          <li><span class="chk">✓</span> خطة تسويقية احترافية</li>
+          <li><span class="chk">✓</span> 3 حملات إعلانية (بدون ميزانية)</li>
+          <li><span class="chk">✓</span> تحليل كامل للسوق والمنافسين</li>
+          <li><span class="chk">✓</span> تحسين الحسابات (Bio · CTA · Highlights)</li>
+          <li><span class="chk">✓</span> كتابة محتوى احترافي وجذاب</li>
+          <li><span class="chk">✓</span> إنتاج فيديوهين للسوشيال ميديا</li>
+          <li><span class="chk">✓</span> تقرير شهري + خدمة عملاء</li>
+        </ul>
+        <a href="https://wa.me/966576913063" target="_blank" class="btn-q-pkg btn-q-outline">اشترك الآن</a>
+      </div>
+
+      <!-- Pro -->
+      <div class="q-pkg-card featured reveal">
+        <div class="q-pkg-badge popular">⭐ الأكثر طلباً</div>
+        <div class="q-pkg-name" style="margin-top:32px">باقة الانطلاق الاحترافية</div>
+        <div class="q-pkg-target">لمن يريد نمواً سريعاً وتحقيق مبيعات حقيقية</div>
+        <div class="q-pkg-price-wrap">
+          <div class="q-pkg-price-old">16,000 ريال</div>
+          <div class="q-pkg-price-main">12,000 <small style="font-size:1rem;color:var(--muted)">ريال</small></div>
+          <div class="q-pkg-price-note">لمدة 3 شهور · خصم 25%</div>
+        </div>
+        <div class="q-pkg-divider"></div>
+        <ul class="q-pkg-features">
+          <li><span class="chk">✓</span> كل مميزات الباقة الأساسية</li>
+          <li><span class="chk">✓</span> 15 منشور شهري</li>
+          <li><span class="chk">✓</span> 5 حملات إعلانية متقدمة</li>
+          <li><span class="chk">✓</span> 5 فيديوهات تسويقية احترافية</li>
+          <li><span class="chk">✓</span> تحسين محركات البحث (SEO)</li>
+          <li><span class="chk">✓</span> التسويق عبر البريد الإلكتروني</li>
+          <li><span class="chk">✓</span> استشارات تسويقية أسبوعية</li>
+          <li><span class="chk">✓</span> تقرير تفصيلي شهري</li>
+        </ul>
+        <a href="https://wa.me/966576913063" target="_blank" class="btn-q-pkg btn-q-fill">اطلب الباقة الاحترافية</a>
+      </div>
+
+      <!-- Gold -->
+      <div class="q-pkg-card gold-pkg reveal">
+        <div class="q-pkg-badge gold-badge">👑 الباقة الذهبية</div>
+        <div class="q-pkg-name" style="margin-top:32px">الباقة الذهبية المتميزة</div>
+        <div class="q-pkg-target">للمشاريع الطموحة التي تسعى لهيمنة السوق</div>
+        <div class="q-pkg-price-wrap">
+          <div class="q-pkg-price-old">25,000 ريال</div>
+          <div class="q-pkg-price-main">18,000 <small style="font-size:1rem;color:var(--muted)">ريال</small></div>
+          <div class="q-pkg-price-note">شهرين + الثالث مجاناً · خصم 28%</div>
+        </div>
+        <div class="q-pkg-divider"></div>
+        <ul class="q-pkg-features">
+          <li><span class="chk" style="background:rgba(245,158,11,.15);color:var(--gold)">✓</span> جميع مميزات الباقات السابقة</li>
+          <li><span class="chk" style="background:rgba(245,158,11,.15);color:var(--gold)">✓</span> إدارة الموقع الإلكتروني وتطويره</li>
+          <li><span class="chk" style="background:rgba(245,158,11,.15);color:var(--gold)">✓</span> 30 منشور شهري</li>
+          <li><span class="chk" style="background:rgba(245,158,11,.15);color:var(--gold)">✓</span> 10 فيديوهات تسويقية مميزة</li>
+          <li><span class="chk" style="background:rgba(245,158,11,.15);color:var(--gold)">✓</span> حملات إعلانية غير محدودة</li>
+          <li><span class="chk" style="background:rgba(245,158,11,.15);color:var(--gold)">✓</span> تحسين متقدم لمحركات البحث</li>
+          <li><span class="chk" style="background:rgba(245,158,11,.15);color:var(--gold)">✓</span> إعادة استهداف العملاء (Retargeting)</li>
+          <li><span class="chk" style="background:rgba(245,158,11,.15);color:var(--gold)">✓</span> حساب إعلاني خاص بمشروعك</li>
+        </ul>
+        <a href="https://wa.me/966576913063" target="_blank" class="btn-q-pkg btn-q-gold">اشترك في الذهبية</a>
+      </div>
+    </div>
+
+    <!-- Extra packages -->
+    <div style="margin-top:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;">
+      <div class="q-pkg-card reveal" style="border-style:dashed;">
+        <div style="font-size:1.5rem;margin-bottom:10px">💻</div>
+        <div class="q-pkg-name">إنشاء وتصميم المواقع</div>
+        <div class="q-pkg-target">موقع احترافي متكامل</div>
+        <div class="q-pkg-price-main" style="font-size:1.6rem;margin:12px 0">5,000 ريال</div>
+        <ul class="q-pkg-features" style="margin-bottom:20px">
+          <li><span class="chk">✓</span> دومين + استضافة + بريد</li>
+          <li><span class="chk">✓</span> تصميم متجاوب مع الموبايل</li>
+          <li><span class="chk">✓</span> ربط بوابات الدفع</li>
+          <li><span class="chk">✓</span> إدارة + SEO أولي</li>
+        </ul>
+        <a href="https://wa.me/966576913063" target="_blank" class="btn-q-pkg btn-q-outline">احجز الآن</a>
+      </div>
+      <div class="q-pkg-card reveal" style="border-style:dashed;">
+        <div style="font-size:1.5rem;margin-bottom:10px">🛒</div>
+        <div class="q-pkg-name">باقة المتاجر الإلكترونية</div>
+        <div class="q-pkg-target">زد · سلة · شوبيفاي</div>
+        <div class="q-pkg-price-main" style="font-size:1.6rem;margin:12px 0">5,600 ريال</div>
+        <ul class="q-pkg-features" style="margin-bottom:20px">
+          <li><span class="chk">✓</span> إنشاء المتجر على المنصة</li>
+          <li><span class="chk">✓</span> حملات إعلانية للمنتجات</li>
+          <li><span class="chk">✓</span> تحسين صفحات المنتجات SEO</li>
+          <li><span class="chk">✓</span> زيادة مبيعات بنسبة 120%+</li>
+        </ul>
+        <a href="https://wa.me/966576913063" target="_blank" class="btn-q-pkg btn-q-outline">احجز الآن</a>
+      </div>
+      <div class="q-pkg-card reveal" style="border-style:dashed;">
+        <div style="font-size:1.5rem;margin-bottom:10px">🚀</div>
+        <div class="q-pkg-name">باقة الشركات الناشئة</div>
+        <div class="q-pkg-target">للبداية الصحيحة من الصفر</div>
+        <div class="q-pkg-price-main" style="font-size:1.6rem;margin:12px 0">2,500 <small style="font-size:0.85rem;color:var(--muted)">ريال/شهر</small></div>
+        <ul class="q-pkg-features" style="margin-bottom:20px">
+          <li><span class="chk">✓</span> بناء الهوية الرقمية كاملة</li>
+          <li><span class="chk">✓</span> إدارة 3 منصات تواصل</li>
+          <li><span class="chk">✓</span> 25 منشور شهرياً</li>
+          <li><span class="chk">✓</span> استشارات تطوير الأعمال</li>
+        </ul>
+        <a href="https://wa.me/966576913063" target="_blank" class="btn-q-pkg btn-q-outline">احجز الآن</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY OJI -->
+  <section class="why-section reveal">
+    <div class="section-header">
+      <div class="section-tag">لماذا OJI؟</div>
+      <h2>شريكك الاستراتيجي في النجاح</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-icon">🧠</div>
+        <h3>استراتيجيات مبنية على الداتا</h3>
+        <p>قراراتنا لا تعتمد على التخمين، بل على أحدث أدوات التحليل لتوجيه ميزانيتك للقنوات الأكثر ربحية.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">🎨</div>
+        <h3>هوية بصرية تخطف الأنظار</h3>
+        <p>فريقنا المتخصص يصنع لك فيديوهات وتصاميم تواكب التريند وتأسر انتباه عملائك المستهدفين.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">🛡️</div>
+        <h3>شفافية وشراكة حقيقية</h3>
+        <p>تقارير دورية دقيقة ومبسطة توضح مسار حملاتك وكل هللة أين صُرفت وما هو العائد منها.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">📈</div>
+        <h3>نتائج مضمونة ومقاسة</h3>
+        <p>400%+ متوسط زيادة في المبيعات لعملائنا. نجاحك هو نجاحنا، وهذا ليس مجرد شعار.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="quiz-cta-section">
+    <div class="cta-glow"></div>
+    <div class="section-tag reveal">جلسة استراتيجية مجانية</div>
+    <h2 class="reveal">هل أنت مستعد لمضاعفة المبيعات؟</h2>
+    <p class="reveal">احصل على جلسة استراتيجية مجانية قيمتها 800 ريال سعودي لمدة 30 دقيقة.</p>
+    <a href="https://wa.me/966576913063" target="_blank" class="btn-hero btn-hero-primary reveal">💬 راسلنا عبر الواتساب الآن</a>
+  </section>
+
+  <footer class="quiz-footer">
+    <a href="../index.html">
+      <img src="../assets/images/Untitled (1).png" alt="OJI" style="height:32px"
+           onerror="this.style.display='none'">
+    </a>
+    <div class="quiz-footer-links">
+      <a href="oji-brain.html">🧠 Oji Brain</a>
+      <a href="oji-builder.html">⚡ Oji Builder</a>
+      <a href="portfolio.html">أعمالنا</a>
+      <a href="contact.html">تواصل معنا</a>
+    </div>
+    <div class="quiz-footer-copy">© 2026 OJI Digital Marketing Agency · صُنع بشغف 💜</div>
+    <a href="https://wa.me/966576913063" target="_blank" class="quiz-footer-cta">💬 تواصل معنا</a>
+  </footer>
+
+  </div><!-- end .quiz-page-content -->
+
+<!-- Scripts -->
+<script src="../assets/js/premium-interactions.js"></script>
+<script>
+/* ─── COUNTER (targets hero stats) ─── */
+function animateHeroStats() {
+  document.querySelectorAll('.h-stat-num[data-target]').forEach(el => {
+    const target = +el.dataset.target;
+    let current = 0;
+    const step = target / 60;
+    const timer = setInterval(() => {
+      current += step;
+      if (current >= target) { current = target; clearInterval(timer); }
+      el.textContent = Math.floor(current) + (target === 98 ? '%' : '+');
+    }, 25);
+  });
+}
+
+const heroStatsEl = document.querySelector('.hero-stats');
+if (heroStatsEl) {
+  const heroObs = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) { animateHeroStats(); heroObs.disconnect(); }
+  }, { threshold: 0.4 });
+  heroObs.observe(heroStatsEl);
+}
+
+/* ─── SCROLL REVEAL ─── */
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const idx = Array.from(document.querySelectorAll('.reveal')).indexOf(e.target);
+      setTimeout(() => e.target.classList.add('visible'), 80 * (idx % 4));
+      revealObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+/* ─── QUIZ LOGIC ─── */
+const steps = [
+  {
+    q: 'ما مرحلة مشروعك الآن؟',
+    sub: 'اختر الوصف الأقرب لوضعك الحالي',
+    options: [
+      { icon: '🌱', label: 'مشروع ناشئ',    desc: 'في البداية أو لم أبدأ بعد',   value: 'startup'     },
+      { icon: '📈', label: 'مشروع قائم',    desc: 'لدي عملاء لكن أريد النمو',    value: 'growing'     },
+      { icon: '🏆', label: 'مشروع راسخ',    desc: 'أريد الهيمنة على السوق',      value: 'established' },
+      { icon: '🛒', label: 'متجر إلكتروني', desc: 'موقع أو متجر أونلاين',        value: 'ecommerce'   }
+    ]
+  },
+  {
+    q: 'ما هدفك الرئيسي؟',
+    sub: 'ما الذي تريد تحقيقه في أقرب وقت؟',
+    options: [
+      { icon: '🎯', label: 'زيادة المبيعات',  desc: 'أريد عملاء أكثر ومبيعات أعلى', value: 'sales'    },
+      { icon: '🎨', label: 'بناء الهوية',     desc: 'أريد براند قوي ومعروف',        value: 'brand'    },
+      { icon: '🌐', label: 'حضور رقمي',       desc: 'موقع + سوشيال ميديا قوي',     value: 'presence' },
+      { icon: '🔝', label: 'الريادة في السوق', desc: 'أريد أن أكون الأول في مجالي', value: 'leader'   }
+    ]
+  },
+  {
+    q: 'ما نوع نشاطك التجاري؟',
+    sub: 'يساعدنا ذلك في اختيار أفضل استراتيجية',
+    options: [
+      { icon: '🍽️', label: 'مطعم أو كافيه',      desc: '', value: 'restaurant' },
+      { icon: '🏥', label: 'عيادة أو مركز طبي',   desc: '', value: 'clinic'     },
+      { icon: '🏢', label: 'شركة أو مشروع عام',   desc: '', value: 'company'    },
+      { icon: '🏠', label: 'عقارات',              desc: '', value: 'realestate' }
+    ]
+  },
+  {
+    q: 'ما الميزانية التقريبية التي تفكر فيها؟',
+    sub: 'للـ 3 أشهر القادمة',
+    options: [
+      { icon: '💚', label: 'أقل من 5,000 ريال',    desc: 'ميزانية محدودة',     value: 'low'     },
+      { icon: '💛', label: '5,000 – 13,000 ريال',  desc: 'ميزانية متوسطة',    value: 'mid'     },
+      { icon: '🟠', label: '13,000 – 20,000 ريال', desc: 'ميزانية جيدة',      value: 'high'    },
+      { icon: '💜', label: 'أكثر من 20,000 ريال',  desc: 'استثمار جاد للنمو', value: 'premium' }
+    ]
+  }
+];
+
+const packages = {
+  startup:   { name: 'باقة الشركات الناشئة',        price: '2,500', unit: 'ريال/شهر',  oldPrice: null,          discount: null,                  note: 'شهرياً قابل للتجديد',           description: 'مثالية لبناء هويتك الرقمية من الصفر بشكل صحيح ومؤثر.',         features: ['بناء الهوية الرقمية كاملة','إدارة 3 منصات تواصل','25 منشور شهرياً','تصميم الهوية البصرية','حملة إعلانية تجريبية','استشارات تطوير الأعمال'],                                 link: 'https://wa.me/966576913063' },
+  basic:     { name: 'الباقة الأساسية',               price: '4,500', unit: 'ريال',       oldPrice: '8,500 ريال',  discount: 'خصم 47%',             note: 'لمدة 3 شهور',                   description: 'انطلاقة قوية ومحترفة لمشروعك مع خطة تسويقية متكاملة.',         features: ['12 منشور شهري إبداعي','خطة تسويقية احترافية','3 حملات إعلانية مدارة','تحليل كامل للسوق','تحسين الحسابات الاجتماعية','فيديوهان تسويقيان','تقرير شهري + خدمة عملاء'], link: 'https://wa.me/966576913063' },
+  pro:       { name: 'باقة الانطلاق الاحترافية',     price: '12,000', unit: 'ريال',      oldPrice: '16,000 ريال', discount: 'خصم 25%',             note: 'لمدة 3 شهور · الأكثر طلباً',   description: 'للنمو الحقيقي وزيادة المبيعات بشكل ملموس وسريع.',               features: ['15 منشور شهري','5 حملات إعلانية احترافية','5 فيديوهات تسويقية','تحسين محركات البحث SEO','تسويق بالبريد الإلكتروني','استشارات أسبوعية','تقرير تفصيلي شهري'],   link: 'https://wa.me/966576913063' },
+  gold:      { name: 'الباقة الذهبية المتميزة',      price: '18,000', unit: 'ريال',      oldPrice: '25,000 ريال', discount: 'خصم 28% + شهر مجاني', note: 'شهرين + الثالث مجاناً',        description: 'لهيمنة شاملة على السوق وتحقيق أقصى عائد على الاستثمار.',        features: ['30 منشور شهري','10 فيديوهات تسويقية','حملات إعلانية غير محدودة','إدارة الموقع الإلكتروني','تحسين SEO متقدم','Retargeting للعملاء','حساب إعلاني خاص'],          link: 'https://wa.me/966576913063' },
+  ecommerce: { name: 'باقة المتاجر الإلكترونية',     price: '5,600', unit: 'ريال',       oldPrice: null,          discount: 'شهرين + شهر مجاني',  note: 'شاملة لكل ما تحتاج',           description: 'حل متكامل لإنشاء متجرك وتسويقه وزيادة مبيعاته بنسبة 120%+.',   features: ['إنشاء المتجر على زد/سلة/شوبيفاي','حملات إعلانية للمنتجات','تحسين صفحات المنتجات SEO','تحليل سلوك المتسوقين','زيادة مبيعات 120%+'],                              link: 'https://wa.me/966576913063' }
+};
+
+let answers = {};
+let currentStep = 0;
+
+function getRecommendation() {
+  const { stage, goal, budget } = answers;
+  if (stage === 'startup')   return packages.startup;
+  if (stage === 'ecommerce') return packages.ecommerce;
+  if (budget === 'low')      return packages.basic;
+  if (budget === 'mid' || goal === 'sales' || goal === 'brand') return packages.pro;
+  if (budget === 'high' || budget === 'premium' || goal === 'leader' || stage === 'established') return packages.gold;
+  return packages.pro;
+}
+
+function renderStep(step) {
+  const s = steps[step];
+  document.getElementById('quiz-body').innerHTML = `
+    <div class="quiz-step" id="current-step" style="transition:all 0.35s ease">
+      <div class="quiz-question">${s.q}</div>
+      <div class="quiz-sub">${s.sub}</div>
+      <div class="quiz-options">
+        ${s.options.map(o => `
+          <div class="quiz-option" data-value="${o.value}"
+               onclick="selectOption(this,'${['stage','goal','type','budget'][step]}','${o.value}')">
+            <div class="opt-icon">${o.icon}</div>
+            <div class="opt-label">${o.label}</div>
+            ${o.desc ? `<div class="opt-desc">${o.desc}</div>` : ''}
+          </div>`).join('')}
+      </div>
+      <div class="quiz-nav">
+        <span class="quiz-counter">السؤال ${step + 1} من ${steps.length}</span>
+        <button class="quiz-next-btn" id="next-btn" onclick="nextStep()" disabled>
+          ${step === steps.length - 1 ? 'اعرف باقتي ✨' : 'التالي ←'}
+        </button>
+      </div>
+    </div>`;
+  updateProgress();
+}
+
+function updateProgress() {
+  document.querySelectorAll('.quiz-step-dot').forEach((dot, i) => {
+    dot.classList.remove('active', 'done');
+    if (i < currentStep) dot.classList.add('done');
+    if (i === currentStep) dot.classList.add('active');
+  });
+}
+
+function selectOption(el, key, value) {
+  el.closest('.quiz-options').querySelectorAll('.quiz-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  answers[key] = value;
+  const btn = document.getElementById('next-btn');
+  btn.disabled = false;
+}
+
+function nextStep() {
+  const keys = ['stage','goal','type','budget'];
+  if (!answers[keys[currentStep]]) return;
+  if (currentStep < steps.length - 1) {
+    const stepEl = document.getElementById('current-step');
+    stepEl.style.opacity = '0'; stepEl.style.transform = 'translateX(30px)';
+    setTimeout(() => {
+      currentStep++;
+      renderStep(currentStep);
+      const newEl = document.getElementById('current-step');
+      newEl.style.opacity = '0'; newEl.style.transform = 'translateX(-30px)';
+      setTimeout(() => {
+        newEl.style.opacity = '1'; newEl.style.transform = 'translateX(0)';
+      }, 20);
+    }, 300);
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  const pkg = getRecommendation();
+  document.getElementById('quiz-body').style.display = 'none';
+  document.getElementById('quiz-progress').style.display = 'none';
+  const result = document.getElementById('result-section');
+  result.style.display = 'block';
+  result.innerHTML = `
+    <div class="result-hero">
+      <div class="result-tag">✨ توصية OJI الذكية</div>
+      <h2 style="font-size:1.5rem;font-weight:900;margin-bottom:8px;color:#fff">باقتك المثالية هي</h2>
+    </div>
+    <div class="recommended-card">
+      <div class="rec-badge">✦ موصى بها لك</div>
+      <div class="rec-name">${pkg.name}</div>
+      <div class="rec-desc">${pkg.description}</div>
+      <div class="rec-price">
+        <span class="rec-price-main">${pkg.price}</span>
+        <span class="rec-price-unit">${pkg.unit}</span>
+        ${pkg.oldPrice ? `<span class="rec-price-old">${pkg.oldPrice}</span>` : ''}
+      </div>
+      <div style="color:var(--muted);font-size:0.82rem;margin-bottom:12px">${pkg.note}</div>
+      ${pkg.discount ? `<div class="rec-discount">🏷️ ${pkg.discount}</div>` : ''}
+      <div class="rec-features">
+        ${pkg.features.map(f => `
+          <div class="rec-feature"><div class="chk">✓</div><span>${f}</span></div>`).join('')}
+      </div>
+      <a href="${pkg.link}" target="_blank" class="btn-hero btn-hero-primary" style="display:inline-flex">
+        💬 اطلب هذه الباقة الآن
+      </a>
+    </div>
+    <div style="text-align:center;margin-top:16px">
+      <button onclick="resetQuiz()"
+        style="background:none;border:none;color:var(--muted);font-family:'Alexandria',sans-serif;cursor:pointer;font-size:0.85rem;text-decoration:underline">
+        ↩ أعد الاختبار من البداية
+      </button>
+      &nbsp;&nbsp;
+      <a href="#compare" style="color:var(--muted);font-size:0.85rem;text-decoration:underline">
+        عرض جميع الباقات ↓
+      </a>
+    </div>`;
+}
+
+function resetQuiz() {
+  answers = {}; currentStep = 0;
+  document.getElementById('quiz-body').style.display = 'block';
+  document.getElementById('quiz-progress').style.display = 'flex';
+  document.getElementById('result-section').style.display = 'none';
+  document.getElementById('result-section').innerHTML = '';
+  renderStep(0);
+}
+
+renderStep(0);
+</script>
+</body>
+</html>
