@@ -24,8 +24,20 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ── Navbar scroll effect ── */
   const nav = document.querySelector('.main-nav');
   if (nav) {
+    /* rAF-throttled and only written when the state actually flips, so a
+       scroll no longer forces a style recalc on every single event. */
+    let navTicking = false, navScrolled = false;
     window.addEventListener('scroll', () => {
-      nav.classList.toggle('scrolled', window.scrollY > 40);
+      if (navTicking) return;
+      navTicking = true;
+      requestAnimationFrame(() => {
+        const next = window.scrollY > 40;
+        if (next !== navScrolled) {
+          navScrolled = next;
+          nav.classList.toggle('scrolled', next);
+        }
+        navTicking = false;
+      });
     }, { passive: true });
   }
 
@@ -77,6 +89,12 @@ document.addEventListener('DOMContentLoaded', () => {
 ───────────────────────────────────────────── */
 function initParticles() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  /* On phones the canvas repaints full-screen on every frame for an effect
+     that is barely visible at that size — it was the main source of the
+     dropped frames while scrolling. Desktop keeps it exactly as it was. */
+  if (window.innerWidth < 900) return;
+
   const isMobile = window.innerWidth < 768;
 
   const canvas = document.createElement('canvas');

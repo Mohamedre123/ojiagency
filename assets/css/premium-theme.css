@@ -1,4 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@200;300;400;500;600;700;800;900&display=swap');
+/* The Alexandria font is already requested with a <link> in the <head> of
+   every page. Keeping an @import here made the browser wait for this file
+   to download before it even started fetching the font — a second, serial
+   round-trip on every page load. Same font, one request less. */
 
 /* ============================================================
    OJI AGENCY – NEW DESIGN SYSTEM
@@ -2413,4 +2416,76 @@ p, li, .hero-desc, .section-desc, .pkg-sub,
   .sys-step-num { width: 34px; height: 34px; font-size: .95rem; top: -12px; right: 18px; }
   .sys-cross-icon { width: 64px; height: 64px; border-radius: 18px; font-size: 1.8rem; }
   .sys-cross-body h3 { font-size: 1.02rem; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SCROLL PAINT FIX + MOBILE PERFORMANCE
+   No visual/theme change — only how it is painted.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* 1) The black strip while scrolling on phones.
+      The gradient lives on fixed ::before/::after layers. While the mobile
+      browser collapses/expands its address bar the viewport grows faster
+      than those layers repaint, and whatever is behind them shows through —
+      which was the browser's default black canvas.
+      Painting the canvas itself in the brand's base tone means any such gap
+      is already the right colour, and 100lvh makes the layers cover the
+      taller "address-bar-hidden" viewport too. */
+html {
+  background-color: #340e50;
+}
+body::before,
+body::after,
+.bg-aurora,
+.bg-gradient-mesh {
+  min-height: 100%;
+  height: 100lvh;
+}
+
+/* 2) Phone performance.
+      The full-screen gradient layer animated `background-position`, which
+      cannot be composited on the GPU — every frame repainted the whole
+      viewport while scrolling. Freezing the drift on phones keeps the exact
+      same colours, it just stops them from slowly shifting. */
+@media (max-width: 900px) {
+  body::before {
+    animation: none;
+    background-size: 100% 100%;
+    background-position: 0 0;
+  }
+  body::after { animation: none; }
+  .bg-aurora,
+  .bg-gradient-mesh { animation: none; }
+
+  /* backdrop-filter is the most expensive effect on mobile GPUs. Behind
+     these cards sits a smooth gradient, so blurring it produces no visible
+     difference — the translucent surface colour already does the work. */
+  .feature-card, .svc-card, .pkg-card, .testi-card, .form-panel,
+  .portfolio-card, .g-card, .stat-item, .sys-cross, .site-footer {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* The navbar does sit over moving content, so keep the blur — just at a
+     radius a phone GPU can sustain every frame. */
+  .main-nav {
+    backdrop-filter: blur(12px) saturate(130%) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(130%) !important;
+  }
+
+  /* Decorative loops that are barely visible on a small screen but cost a
+     repaint on every frame. */
+  .hero-glow-center,
+  .hero-blob { animation: none; }
+  .fab-whatsapp { animation: none; }
+  .fab-whatsapp::after { animation: none; display: none; }
+}
+
+/* 3) Respect the OS "reduce motion" setting everywhere. */
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after, .bg-aurora, .bg-gradient-mesh,
+  .sys-logo-badge, .fab-whatsapp, .hero-blob, .hero-glow-center {
+    animation: none !important;
+  }
+  html { scroll-behavior: auto; }
 }
