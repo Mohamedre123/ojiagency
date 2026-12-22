@@ -2590,3 +2590,25 @@ section,.section,.hero,.features-strip,.packages-section,.cta-section,.stats-bar
 .dropdown-panel a svg,.footer-col li a svg{width:16px;height:16px;vertical-align:-3px;margin-inline-end:6px}
 .site-footer .footer-col li a svg,.main-nav .dropdown-panel a svg{width:16px!important;height:16px!important;max-width:16px!important;max-height:16px!important;flex:0 0 16px!important;vertical-align:-3px!important}
 .site-footer .footer-col li a{display:inline-flex;align-items:center;gap:6px}
+
+/* ===== v6 centering audit: everything centred, no right-shifted rows ===== */
+.section-head,.page-hero,.cta-box,.countdown-box{margin-inline:auto!important;text-align:center!important}
+.section-eyebrow{display:flex!important;width:fit-content;margin-inline:auto!important}
+.page-hero .breadcrumb,.sys-pills,.hero-actions,.hero-metrics{justify-content:center!important}
+.sys-logo-badge{margin-inline:auto!important}
+.section>.btn-primary,.page-hero .btn-primary{display:inline-flex}
+.systems-grid,.cards-grid,.features-grid,.services-grid,.testimonials-grid,.packages-grid,.portfolio-grid,.why-grid,.q-packages-grid{display:flex!important;flex-wrap:wrap;justify-content:center!important;margin-inline:auto!important}
+.systems-grid>*{flex:0 1 262px}
+.cards-grid>*,.features-grid>*,.services-grid>*,.testimonials-grid>*{flex:0 1 340px}
+.packages-grid>*,.q-packages-grid>*{flex:0 1 350px}
+.why-grid>*{flex:0 1 300px}
+.portfolio-grid>.portfolio-card{flex:0 1 344px}
+.home-portfolio>.portfolio-card{flex:0 1 470px}
+.portfolio-stats{justify-content:center;text-align:center}
+.portfolio-actions{justify-content:center}
+.footer-bottom{justify-content:center;text-align:center}
+.stats-bar-inner{margin-inline:auto;text-align:center}
+@media(max-width:700px){
+ .systems-grid>*{flex-basis:calc(50% - .45rem)}
+ .cards-grid>*,.features-grid>*,.services-grid>*,.testimonials-grid>*,.packages-grid>*,.q-packages-grid>*,.why-grid>*,.portfolio-grid>.portfolio-card,.home-portfolio>.portfolio-card{flex-basis:100%}
+}
