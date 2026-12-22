@@ -2734,3 +2734,8 @@ a{text-decoration:none}
 /* v12: mobile sidebar systems icons small inline */
 .mobile-sidebar .sidebar-sub a{display:flex!important;align-items:center;justify-content:flex-start!important;gap:.5rem}
 .mobile-sidebar .sidebar-sub a svg{width:18px!important;height:18px!important;max-width:18px!important;max-height:18px!important;flex:0 0 18px!important;vertical-align:middle}
+
+/* v13: coordinated mobile system-page titles */
+@media(max-width:700px){
+ .page-hero h1{font-size:clamp(1.55rem,7.2vw,1.9rem)!important;line-height:1.45!important;text-wrap:balance;padding-inline:.5rem}
+}
