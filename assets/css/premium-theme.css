@@ -2667,3 +2667,32 @@ a{text-decoration:none}
  html,body{overflow-x:hidden}
  img{max-width:100%}
 }
+
+/* v10: mobile carousel cards fully visible (no clipped peek), sidebar new logo */
+.sidebar-logo img{width:56px!important;height:56px!important;object-fit:contain!important}
+@media(max-width:700px){
+ .systems-grid,.cards-grid,.features-grid,.services-grid,.testimonials-grid,.packages-grid,.q-packages-grid,.why-grid,.portfolio-grid,.home-portfolio{
+  scroll-snap-type:x mandatory;scroll-padding-inline:1rem!important;padding-inline:1rem!important;gap:1rem!important}
+ .systems-grid>*,.cards-grid>*,.features-grid>*,.services-grid>*,.testimonials-grid>*,.packages-grid>*,.q-packages-grid>*,.why-grid>*,.portfolio-grid>.portfolio-card,.home-portfolio>.portfolio-card,
+ .cards-grid:has(>.page-pkg-card)>.page-pkg-card{
+  flex:0 0 100%!important;max-width:100%!important;width:100%!important;scroll-snap-align:start!important;scroll-snap-stop:always;box-sizing:border-box!important}
+}
+
+.carousel-arrows{display:none}
+@media(max-width:700px){
+ .carousel-arrows{display:flex;justify-content:center;gap:.7rem;margin:.4rem auto .7rem}
+ .car-arrow{width:42px;height:42px;border-radius:50%;border:1px solid rgba(216,180,254,.5);background:linear-gradient(135deg,#380265,#6e1888 55%,#8c399f);color:#fff;font-size:1.5rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(110,24,136,.45)}
+ .car-arrow:active{transform:scale(.94)}
+}
+/* v10 mobile footer: organized columns, not all stacked */
+@media(max-width:700px){
+ .footer-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:1.6rem 1.2rem!important;text-align:right}
+ .footer-brand-col{grid-column:1/-1;text-align:center}
+ .footer-brand-col>img{margin-inline:auto!important}
+ .footer-brand-col p{margin-inline:auto}
+ .footer-social{justify-content:center!important}
+ .footer-col h4{font-size:.95rem;margin-bottom:.7rem}
+ .footer-col ul li{margin-bottom:.45rem}
+ .footer-col ul li a{font-size:.85rem}
+ .footer-bottom{flex-direction:column;gap:.4rem;text-align:center}
+}

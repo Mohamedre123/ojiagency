@@ -43,6 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ── Mobile Sidebar ── */
   initSidebar();
+  initCarouselArrows();
 
   /* ── Floating WhatsApp Button (all pages) ── */
   initFloatingWhatsApp();
@@ -303,7 +304,7 @@ function initSidebar() {
         <button class="sidebar-close" aria-label="إغلاق القائمة">×</button>
         <div class="sidebar-logo">
           <a href="${rt}index.html">
-            <img src="${rt}assets/images/Untitled (1).png" alt="OJI Logo">
+            <img src="${rt}assets/images/logo.svg" alt="OJI Logo">
           </a>
         </div>
         <nav class="sidebar-links">
@@ -537,3 +538,20 @@ function injectQuizNavLink() {
 
 /* mobile package expand */
 document.querySelectorAll('.pkg-card').forEach(c=>{const f=c.querySelector('.pkg-features');if(!f)return;const b=document.createElement('button');b.className='pkg-more';b.textContent='عرض المزيد';b.onclick=()=>{c.classList.toggle('expanded');b.textContent=c.classList.contains('expanded')?'عرض أقل':'عرض المزيد'};f.after(b)});
+
+function initCarouselArrows(){
+  const sel='.systems-grid,.cards-grid,.features-grid,.services-grid,.testimonials-grid,.packages-grid,.q-packages-grid,.why-grid,.portfolio-grid,.home-portfolio';
+  document.querySelectorAll(sel).forEach(grid=>{
+    if(grid.children.length<2||grid.dataset.arrows)return;grid.dataset.arrows=1;
+    const bar=document.createElement('div');bar.className='carousel-arrows';
+    bar.innerHTML='<button type="button" class="car-arrow" data-dir="next" aria-label="التالي">&#8249;</button><button type="button" class="car-arrow" data-dir="prev" aria-label="السابق">&#8250;</button>';
+    grid.before(bar);
+    bar.addEventListener('click',e=>{
+      const btn=e.target.closest('.car-arrow');if(!btn)return;
+      const card=grid.children[0];const step=card.getBoundingClientRect().width+16;
+      const rtl=getComputedStyle(grid).direction==='rtl';
+      let dir=btn.dataset.dir==='next'?1:-1; if(rtl)dir=-dir;
+      grid.scrollBy({left:dir*step,behavior:'smooth'});
+    });
+  });
+}
