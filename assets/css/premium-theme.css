@@ -2568,3 +2568,22 @@ body::before,body::after{display:none!important;background:none!important;animat
 .home-portfolio .portfolio-img{height:230px}
 .home-portfolio .portfolio-card{background:linear-gradient(160deg,rgba(56,2,101,.45),rgba(13,3,24,.78))}
 @media(max-width:700px){.home-portfolio{grid-template-columns:1fr;gap:1.1rem;padding:0 .95rem}.home-portfolio .portfolio-img{height:190px}.home-portfolio .portfolio-stats{gap:1rem;justify-content:space-between}}
+
+/* ===== v3 fix: logo size, no purple wash, transparent header ===== */
+html,body{background:#030308!important}
+body::before,body::after,.bg-aurora,.bg-gradient-mesh,.hero-glow-center,.hero-blob{display:none!important;background:none!important}
+section,.section,.hero,.features-strip,.packages-section,.cta-section,.stats-bar,.page-hero,.page-body,.site-footer{background:transparent!important}
+.main-nav{background:rgba(3,3,8,.38)!important;backdrop-filter:blur(14px) saturate(120%)!important;-webkit-backdrop-filter:blur(14px) saturate(120%)!important;border-bottom:1px solid rgba(255,255,255,.08)!important;box-shadow:none!important}
+.main-nav.scrolled{background:rgba(3,3,8,.62)!important;backdrop-filter:blur(16px) saturate(120%)!important}
+.nav-logo{width:50px!important;height:50px!important;overflow:visible!important;display:flex!important;align-items:center!important;flex:0 0 auto!important}
+.nav-logo img{width:50px!important;height:50px!important;max-width:50px!important;max-height:50px!important;object-fit:contain!important;object-position:center!important;margin:0!important;transform:none!important}
+.footer-brand-col>img,.footer-brand-col img{width:72px!important;height:72px!important;max-width:72px!important;max-height:72px!important;object-fit:contain!important;object-position:center!important;margin:0 0 1rem!important;transform:none!important}
+.sidebar-logo img{width:40px!important;height:40px!important;object-fit:contain!important}
+.feature-card,.svc-card,.pkg-card,.testi-card,.form-panel,.portfolio-card,.g-card,.stat-item,.quiz-card,.q-pkg-card,.system-card{background:rgba(10,10,18,.58)!important;border:1px solid rgba(255,255,255,.10)!important;box-shadow:0 8px 30px rgba(0,0,0,.45)!important}
+.portfolio-img{overflow:hidden!important}
+.portfolio-img img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;display:block!important}
+@media(max-width:760px){.nav-logo,.nav-logo img{width:42px!important;height:42px!important;max-width:42px!important;max-height:42px!important}.footer-brand-col>img{width:60px!important;height:60px!important;max-width:60px!important;max-height:60px!important}}
+
+.stats-bar-inner,.cta-box{background:rgba(10,10,18,.45)!important;border:1px solid rgba(255,255,255,.08)!important}
+
+.svc-card::before,.feature-card::before,.pkg-card::before,.portfolio-card::before,.system-card::before{background:none!important;opacity:0!important}
