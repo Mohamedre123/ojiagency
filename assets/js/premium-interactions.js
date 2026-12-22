@@ -543,9 +543,11 @@ function initCarouselArrows(){
   const sel='.systems-grid,.cards-grid,.features-grid,.services-grid,.testimonials-grid,.packages-grid,.q-packages-grid,.why-grid,.portfolio-grid,.home-portfolio';
   document.querySelectorAll(sel).forEach(grid=>{
     if(grid.children.length<2||grid.dataset.arrows)return;grid.dataset.arrows=1;
+    const wrap=document.createElement('div');wrap.className='carousel-wrap';
+    grid.before(wrap);wrap.appendChild(grid);
     const bar=document.createElement('div');bar.className='carousel-arrows';
     bar.innerHTML='<button type="button" class="car-arrow" data-dir="next" aria-label="التالي">&#8249;</button><button type="button" class="car-arrow" data-dir="prev" aria-label="السابق">&#8250;</button>';
-    grid.before(bar);
+    wrap.appendChild(bar);
     bar.addEventListener('click',e=>{
       const btn=e.target.closest('.car-arrow');if(!btn)return;
       const card=grid.children[0];const step=card.getBoundingClientRect().width+16;

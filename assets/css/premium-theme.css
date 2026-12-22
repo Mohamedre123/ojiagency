@@ -2696,3 +2696,37 @@ a{text-decoration:none}
  .footer-col ul li a{font-size:.85rem}
  .footer-bottom{flex-direction:column;gap:.4rem;text-align:center}
 }
+
+/* v11: side-centered carousel arrows + organized centered mobile footer */
+.carousel-wrap{position:relative;width:100%}
+@media(max-width:700px){
+ .carousel-wrap>.systems-grid,.carousel-wrap>.cards-grid,.carousel-wrap>.features-grid,.carousel-wrap>.services-grid,.carousel-wrap>.testimonials-grid,.carousel-wrap>.packages-grid,.carousel-wrap>.q-packages-grid,.carousel-wrap>.why-grid,.carousel-wrap>.portfolio-grid,.carousel-wrap>.home-portfolio{
+  padding-inline:3rem!important;scroll-padding-inline:3rem!important}
+ .carousel-arrows{display:block!important;margin:0!important}
+ .car-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:6;width:38px;height:38px;font-size:1.35rem;background:linear-gradient(135deg,rgba(56,2,101,.92),rgba(110,24,136,.92) 55%,rgba(140,57,159,.92))}
+ .car-arrow[data-dir="next"]{left:5px}
+ .car-arrow[data-dir="prev"]{right:5px}
+ .car-arrow:active{transform:translateY(-50%) scale(.94)}
+ /* footer: logo + description centered, columns organized */
+ .footer-brand-col{display:flex!important;flex-direction:column;align-items:center;text-align:center!important}
+ .footer-brand-col>img{display:block!important;margin:0 auto .8rem!important}
+ .footer-brand-col p{text-align:center!important;margin:0 auto!important;max-width:320px}
+ .footer-social{justify-content:center!important;margin-top:.9rem}
+ .footer-grid{gap:1.5rem 1rem!important}
+ .footer-col{text-align:center!important}
+ .footer-col h4{text-align:center!important}
+ .footer-col h4::after{margin-inline:auto!important}
+ .footer-col ul{padding:0!important}
+ .footer-col ul li{text-align:center!important}
+ .footer-col ul li a{justify-content:center!important}
+ .footer-grid>.footer-col:last-child{grid-column:1/-1}
+ .footer-grid>.footer-col:last-child ul{display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem 1.1rem}
+ .footer-grid>.footer-col:last-child ul li{margin:0!important}
+}
+@media(max-width:700px){
+ .carousel-wrap>.systems-grid,.carousel-wrap>.cards-grid,.carousel-wrap>.features-grid,.carousel-wrap>.services-grid,.carousel-wrap>.testimonials-grid,.carousel-wrap>.packages-grid,.carousel-wrap>.q-packages-grid,.carousel-wrap>.why-grid,.carousel-wrap>.portfolio-grid,.carousel-wrap>.home-portfolio{
+  padding-inline:1rem!important;scroll-padding-inline:1rem!important}
+ .car-arrow[data-dir="next"]{left:2px}
+ .car-arrow[data-dir="prev"]{right:2px}
+ .site-footer h4::after{right:50%!important;transform:translateX(50%)}
+}
