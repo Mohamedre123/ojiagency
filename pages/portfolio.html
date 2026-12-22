@@ -8,7 +8,7 @@
   <title>أعمالنا – OJI Agency</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/premium-theme.css?v=20261223c">
+  <link rel="stylesheet" href="../assets/css/premium-theme.css?v=20261223d">
   <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css">
 </head>
 <body>
@@ -30,6 +30,7 @@
           <a href="medical-marketing.html">🏥 تسويق العيادات والمراكز الطبية</a>
         </div>
       </li>
+
       <li><a href="../index.html#packages">الباقات</a></li>
       <li><a href="../index.html#testimonials">شركاؤنا</a></li>
       <li><a href="portfolio.html" class="active">أعمالنا</a></li>
@@ -204,6 +205,12 @@
         </div>
       </div>
 
+      <div class="portfolio-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="portfolio-img"><img src="../assets/images/sneakers.svg" alt="Sneakers Store"></div>
+        <div class="portfolio-body"><span class="portfolio-tag">متجر إلكتروني</span><h3>Sneakers Store</h3>
+        <p>متجر كوتشيات إلكتروني بتجربة اختيار ألوان تفاعلية، حسابات عملاء، طلبات دفع عند الاستلام وربط تلقائي بالمخزون والشحن.</p>
+        <div class="portfolio-stats"><div><span class="p-stat-num">108</span><span class="p-stat-label">متغير منتج</span></div><div><span class="p-stat-num">24/7</span><span class="p-stat-label">طلبات تلقائية</span></div><div><span class="p-stat-num">COD</span><span class="p-stat-label">دفع عند الاستلام</span></div></div>
+        <div class="portfolio-actions"><button class="btn-gallery" onclick="openGallery('sneakers','Sneakers Store')">🖼️ عرض الصور</button><a href="https://sneakers-shoez.vercel.app/" target="_blank" rel="noopener" class="btn-visit">🔗 زيارة المشروع</a></div></div></div>
     </div>
   </section>
 
@@ -237,7 +244,7 @@
       <div class="footer-brand-col">
         <img src="../assets/images/logo.svg" alt="OJI Logo">
         <p>وكالة OJI الرائدة في التسويق الرقمي بلمسة إبداعية مبنية على البيانات لنجاح مستدام.</p>
-      </div>
+      <div class="footer-social"><a href="https://www.instagram.com/ojiagency/" target="_blank" rel="noopener" class="social-btn" aria-label="إنستجرام OJI">◎</a></div></div>
       <div class="footer-col">
         <h4>خدماتنا</h4>
         <ul>
@@ -250,9 +257,10 @@
       <div class="footer-col">
         <h4>أنظمتنا</h4>
         <ul>
-          <li><a href="raylo.html">RayLo</a></li>
-          <li><a href="oji-brain.html">🧠 Oji Brain</a></li>
-          <li><a href="oji-builder.html">⚡ Oji Builder</a></li>
+          <li><a href="raylo.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg> RayLo</a></li>
+          <li><a href="nutq.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg> نُطق</a></li>
+          <li><a href="oji-brain.html"><span aria-hidden="true">🧠</span> Oji Brain</a></li>
+          <li><a href="oji-builder.html"><span aria-hidden="true">⚡</span> Oji Builder</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -271,11 +279,12 @@
   </footer>
 
   <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-  <script src="../assets/js/premium-interactions.js?v=20261223c"></script>
+  <script src="../assets/js/premium-interactions.js?v=20261223d"></script>
 
   <script>
     /* ── Gallery Lightbox ── */
     const galleryData = {
+      'sneakers': { folder: '../assets/images/', images: ['sneakers.svg','sneakers-2.svg','sneakers-3.svg'] },
       'm3padel':      { folder: '../assets/images/m3padel/',      images: ['1.jpg','2.jpg','3.jpg','4.jpg','5.jpg'] },
       'pinky-closet': { folder: '../assets/images/pinky-closet/', images: ['1.jpg','2.jpg','3.jpg','4.jpg','5.jpg'] },
       'blue-garage':  { folder: '../assets/images/blue-garage/',  images: ['1.jpg','2.jpg'] },

@@ -137,12 +137,12 @@ function initParticles() {
     canvas.width = Math.round(W*dpr); canvas.height = Math.round(H*dpr);
     canvas.style.width = W+'px'; canvas.style.height = H+'px';
     ctx.setTransform(dpr,0,0,dpr,0,0);
-    const n = Math.min(fine ? 340 : 190, Math.round(W*H/(fine ? 5200 : 6800)));
+    const n = Math.min(fine ? 230 : 140, Math.round(W*H/(fine ? 7600 : 9000)));
     stars = Array.from({length:n}, () => ({
       hx: Math.random()*W, hy: Math.random()*H, ox: 0, oy: 0, vx: 0, vy: 0,
-      r: Math.random()*1.5+.35, z: Math.random()*.85+.15,
-      tw: Math.random()*6.283, sp: .008+Math.random()*.02,
-      drift: .02+Math.random()*.10, c: COLORS[(Math.random()*COLORS.length)|0]
+      r: Math.random()*1.15+.3, z: Math.random()*.85+.15,
+      tw: Math.random()*6.283, sp: .003+Math.random()*.007,
+      drift: .006+Math.random()*.028, c: COLORS[(Math.random()*COLORS.length)|0]
     }));
     const defs = [
       [.10,.20,26,'#e9d5ff','#7e22ce',true,.9],[.88,.16,18,'#f5d0fe','#a21caf',false,.7],
@@ -157,7 +157,7 @@ function initParticles() {
   function spawnMeteor() {
     // Real meteors: any direction, fast, brief.
     const ang = Math.random()*Math.PI*2;
-    const sp = 9 + Math.random()*9;
+    const sp = 5.5 + Math.random()*4.5;
     const edge = (Math.random()*4)|0;
     let x, y;
     if (edge===0){ x=Math.random()*W; y=-30; } else if (edge===1){ x=W+30; y=Math.random()*H; }
@@ -165,10 +165,10 @@ function initParticles() {
     // Bias the heading into the screen so it crosses the view.
     const toCx = W/2-x, toCy = H/2-y, base = Math.atan2(toCy,toCx);
     const a = base + (Math.random()-.5)*1.5;
-    meteors.push({ x, y, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp, life: 1, decay: .010+Math.random()*.012, len: 13+Math.random()*12 });
+    meteors.push({ x, y, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp, life: 1, decay: .006+Math.random()*.007, len: 16+Math.random()*14 });
   }
 
-  let last = 0, nextMeteor = 900;
+  let last = 0, nextMeteor = 2600;
   function draw(t) {
     requestAnimationFrame(draw);
     if (document.hidden || !W) { last = t; return; }
@@ -178,18 +178,18 @@ function initParticles() {
 
     // Planets: drift, parallax, attracted toward pointer, spring home when it leaves.
     for (const p of planets) {
-      p.ph += .0016*dt;
-      const hx = p.fx*W + Math.sin(p.ph)*14*p.z, hy = p.fy*H + Math.cos(p.ph*.8)*10*p.z;
-      let ax = -p.ox*.012, ay = -p.oy*.012;
+      p.ph += .00055*dt;
+      const hx = p.fx*W + Math.sin(p.ph)*7*p.z, hy = p.fy*H + Math.cos(p.ph*.8)*5*p.z;
+      let ax = -p.ox*.006, ay = -p.oy*.006;
       if (pointer.active) {
         const dx = pointer.x-(hx+p.ox), dy = pointer.y-(hy+p.oy), d = Math.hypot(dx,dy) || 1;
-        const pull = Math.max(0, 1-d/(R*2.6)) * .055 * p.z;
+        const pull = Math.max(0, 1-d/(R*2.6)) * .018 * p.z;
         ax += dx/d*pull*10; ay += dy/d*pull*10;
       }
-      p.vx = (p.vx+ax*dt)*Math.pow(.92,dt); p.vy = (p.vy+ay*dt)*Math.pow(.92,dt);
+      p.vx = (p.vx+ax*dt)*Math.pow(.955,dt); p.vy = (p.vy+ay*dt)*Math.pow(.955,dt);
       p.ox += p.vx*dt; p.oy += p.vy*dt;
       const s = p.img.width;
-      ctx.globalAlpha = .92;
+      ctx.globalAlpha = .78;
       ctx.drawImage(p.img, hx+p.ox-s/2, hy+p.oy-s/2);
     }
     ctx.globalAlpha = 1;
@@ -198,25 +198,23 @@ function initParticles() {
     for (const s of stars) {
       s.tw += s.sp*dt;
       s.hx -= s.drift*s.z*dt; if (s.hx < -6) { s.hx = W+6; s.hy = Math.random()*H; }
-      let ax = -s.ox*.020, ay = -s.oy*.020, near = 0;
+      let ax = -s.ox*.010, ay = -s.oy*.010, near = 0;
       if (pointer.active) {
         const dx = pointer.x-(s.hx+s.ox), dy = pointer.y-(s.hy+s.oy), d2 = dx*dx+dy*dy;
-        if (d2 < R2) { const d = Math.sqrt(d2)||1; near = 1-d/R; const f = near*near*.34*s.z; ax += dx/d*f; ay += dy/d*f; }
+        if (d2 < R2) { const d = Math.sqrt(d2)||1; near = 1-d/R; const f = near*near*.13*s.z; ax += dx/d*f; ay += dy/d*f; }
       }
-      s.vx = (s.vx+ax*dt)*Math.pow(.88,dt); s.vy = (s.vy+ay*dt)*Math.pow(.88,dt);
+      s.vx = (s.vx+ax*dt)*Math.pow(.94,dt); s.vy = (s.vy+ay*dt)*Math.pow(.94,dt);
       s.ox += s.vx*dt; s.oy += s.vy*dt;
       const x = s.hx+s.ox, y = s.hy+s.oy;
-      const a = .30+.62*Math.abs(Math.sin(s.tw)) + near*.5;
+      const a = .38+.42*Math.abs(Math.sin(s.tw)) + near*.35;
       if (near > .12 || s.r > 1.45) { const gs = (s.r+near*2.2)*9; ctx.globalAlpha = Math.min(.8,a); ctx.drawImage(glow,x-gs/2,y-gs/2,gs,gs); ctx.globalAlpha = 1; }
       ctx.beginPath(); ctx.arc(x,y,s.r+near*1.1,0,6.283);
       ctx.fillStyle = 'rgba('+s.c+','+Math.min(1,a).toFixed(3)+')'; ctx.fill();
-      if (near > .55) { ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(pointer.x,pointer.y);
-        ctx.strokeStyle = 'rgba(167,139,250,'+((near-.55)*.55).toFixed(3)+')'; ctx.lineWidth = .6; ctx.stroke(); }
     }
 
     if (!reduced) {
       nextMeteor -= dt*16.667;
-      if (nextMeteor <= 0) { spawnMeteor(); if (Math.random()<.3) spawnMeteor(); nextMeteor = 1400+Math.random()*3400; }
+      if (nextMeteor <= 0) { spawnMeteor(); if (Math.random()<.12) spawnMeteor(); nextMeteor = 3200+Math.random()*5200; }
       for (let i=meteors.length-1;i>=0;i--) {
         const m = meteors[i];
         m.x += m.vx*dt; m.y += m.vy*dt; m.life -= m.decay*dt;
@@ -334,9 +332,10 @@ function initSidebar() {
               </svg>
             </a>
             <div class="sidebar-sub">
-              <a href="${pg}raylo.html">RayLo</a>
-              <a href="${pg}oji-brain.html">Oji Brain</a>
-              <a href="${pg}oji-builder.html">Oji Builder</a>
+              <a href="${pg}raylo.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg> RayLo</a>
+              <a href="${pg}nutq.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg> نُطق</a>
+              <a href="${pg}oji-brain.html">🧠 Oji Brain</a>
+              <a href="${pg}oji-builder.html">⚡ Oji Builder</a>
             </div>
           </div>
 
@@ -500,9 +499,10 @@ function injectSystemsNavLink() {
       </svg>
     </a>
     <div class="dropdown-panel">
-      <a href="${pg}raylo.html">RayLo<span class="dp-sub">منصة الأتمتة العربية من بناء OJI</span></a>
-      <a href="${pg}oji-brain.html">Oji Brain<span class="dp-sub">عقل مشروعك الإبداعي بالذكاء الاصطناعي</span></a>
-      <a href="${pg}oji-builder.html">Oji Builder<span class="dp-sub">من فكرة إلى موقع كامل في دقائق</span></a>
+      <a href="${pg}raylo.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg> RayLo<span class="dp-sub">منصة الأتمتة العربية من بناء OJI</span></a>
+      <a href="${pg}nutq.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg> نُطق<span class="dp-sub">منصة نطق الأطفال من بناء OJI</span></a>
+      <a href="${pg}oji-brain.html">🧠 Oji Brain<span class="dp-sub">عقل مشروعك الإبداعي بالذكاء الاصطناعي</span></a>
+      <a href="${pg}oji-builder.html">⚡ Oji Builder<span class="dp-sub">من فكرة إلى موقع كامل في دقائق</span></a>
     </div>
   `;
 

@@ -2587,3 +2587,6 @@ section,.section,.hero,.features-strip,.packages-section,.cta-section,.stats-bar
 .stats-bar-inner,.cta-box{background:rgba(10,10,18,.45)!important;border:1px solid rgba(255,255,255,.08)!important}
 
 .svc-card::before,.feature-card::before,.pkg-card::before,.portfolio-card::before,.system-card::before{background:none!important;opacity:0!important}
+.dropdown-panel a svg,.footer-col li a svg{width:16px;height:16px;vertical-align:-3px;margin-inline-end:6px}
+.site-footer .footer-col li a svg,.main-nav .dropdown-panel a svg{width:16px!important;height:16px!important;max-width:16px!important;max-height:16px!important;flex:0 0 16px!important;vertical-align:-3px!important}
+.site-footer .footer-col li a{display:inline-flex;align-items:center;gap:6px}
