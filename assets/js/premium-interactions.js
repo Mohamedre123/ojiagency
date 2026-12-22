@@ -287,8 +287,9 @@ function initSidebar() {
               </svg>
             </a>
             <div class="sidebar-sub">
-              <a href="${pg}oji-brain.html">🧠 Oji Brain</a>
-              <a href="${pg}oji-builder.html">⚡ Oji Builder</a>
+              <a href="${pg}raylo.html">RayLo</a>
+              <a href="${pg}oji-brain.html">Oji Brain</a>
+              <a href="${pg}oji-builder.html">Oji Builder</a>
             </div>
           </div>
 
@@ -452,8 +453,9 @@ function injectSystemsNavLink() {
       </svg>
     </a>
     <div class="dropdown-panel">
-      <a href="${pg}oji-brain.html">🧠 Oji Brain<span class="dp-sub">عقل مشروعك الإبداعي بالذكاء الاصطناعي</span></a>
-      <a href="${pg}oji-builder.html">⚡ Oji Builder<span class="dp-sub">من فكرة إلى موقع كامل في دقائق</span></a>
+      <a href="${pg}raylo.html">RayLo<span class="dp-sub">منصة الأتمتة العربية من بناء OJI</span></a>
+      <a href="${pg}oji-brain.html">Oji Brain<span class="dp-sub">عقل مشروعك الإبداعي بالذكاء الاصطناعي</span></a>
+      <a href="${pg}oji-builder.html">Oji Builder<span class="dp-sub">من فكرة إلى موقع كامل في دقائق</span></a>
     </div>
   `;
 
@@ -485,3 +487,6 @@ function injectQuizNavLink() {
   li.innerHTML = `<a href="${href}"${isCurrent ? ' class="active"' : ''}>🎯 اعرف باقتك</a>`;
   menu.appendChild(li);
 }
+
+/* mobile package expand */
+document.querySelectorAll('.pkg-card').forEach(c=>{const f=c.querySelector('.pkg-features');if(!f)return;const b=document.createElement('button');b.className='pkg-more';b.textContent='عرض المزيد';b.onclick=()=>{c.classList.toggle('expanded');b.textContent=c.classList.contains('expanded')?'عرض أقل':'عرض المزيد'};f.after(b)});
