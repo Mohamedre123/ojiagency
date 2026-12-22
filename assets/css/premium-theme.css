@@ -2748,3 +2748,8 @@ a{text-decoration:none}
 @media(max-width:700px){
  .carousel-wrap>.systems-grid{padding-inline:3.3rem!important;scroll-padding-inline:3.3rem!important}
 }
+
+/* v18: mobile homepage projects carousel only — arrows in side gutters like systems */
+@media(max-width:700px){
+ .carousel-wrap>.home-portfolio{padding-inline:3.3rem!important;scroll-padding-inline:3.3rem!important}
+}
