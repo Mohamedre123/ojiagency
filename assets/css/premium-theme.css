@@ -2625,3 +2625,17 @@ section,.section,.hero,.features-strip,.packages-section,.cta-section,.stats-bar
 .home-portfolio{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 @media(max-width:700px){.home-portfolio{max-width:100%!important;padding-inline:.7rem;gap:.7rem}.home-portfolio .portfolio-img{height:120px}.home-portfolio .portfolio-body{padding:.9rem}.home-portfolio .portfolio-body h3{font-size:1rem}.home-portfolio .portfolio-body p{font-size:.75rem}.home-portfolio .portfolio-stats{gap:.5rem}.home-portfolio .p-stat-num{font-size:1rem}.home-portfolio .portfolio-actions{gap:.4rem}.home-portfolio .btn-gallery,.home-portfolio .btn-visit{font-size:.72rem;padding:.55rem .3rem}}
 @media(max-width:700px){.home-portfolio .portfolio-actions{flex-direction:column}.home-portfolio .btn-gallery,.home-portfolio .btn-visit{width:100%;justify-content:center;text-align:center}.home-portfolio .portfolio-stats{flex-wrap:wrap;justify-content:center}}
+
+/* ===== v8: Why-OJI 3 cards one row + real buttons everywhere ===== */
+.features-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:1.5rem!important;max-width:1180px!important;width:100%;margin-inline:auto!important;box-sizing:border-box}
+.features-grid>.feature-card{flex:none!important;width:auto!important;min-width:0}
+@media(max-width:760px){.features-grid{grid-template-columns:minmax(0,1fr)!important;max-width:480px!important}}
+/* Discover links are proper buttons, not plain underlined text */
+.svc-link,.system-card .svc-link,.svc-card .svc-link{display:inline-flex!important;align-items:center;justify-content:center;gap:7px;padding:.68rem 1.5rem;border-radius:999px;background:linear-gradient(135deg,#380265,#6e1888 55%,#8c399f);color:#fff!important;font-size:.88rem;font-weight:800;text-decoration:none!important;border:1px solid rgba(216,180,254,.45);box-shadow:0 6px 20px rgba(110,24,136,.45);transition:transform .25s,box-shadow .25s,filter .25s;cursor:pointer}
+.svc-link:hover{transform:translateY(-2px);filter:brightness(1.15);box-shadow:0 10px 28px rgba(140,57,159,.6)}
+.system-card .svc-link{margin-top:1.1rem}
+/* Button/link audit: nothing underlined, every CTA reads as a button */
+a{text-decoration:none}
+.btn-primary,.btn-ghost,.btn-gallery,.btn-visit,.btn-fill-pkg,.btn-outline-pkg,.btn-hero,.btn-q-pkg,.quiz-next-btn,.submit-btn,.sidebar-cta,.social-btn,.gallery-nav-btn{cursor:pointer;text-decoration:none!important}
+.btn-gallery,.btn-visit{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.footer-col li a,.nav-menu a,.dropdown-panel a,.mobile-menu a{text-decoration:none!important}

@@ -142,7 +142,7 @@ function initParticles() {
       hx: Math.random()*W, hy: Math.random()*H, ox: 0, oy: 0, vx: 0, vy: 0,
       r: Math.random()*1.15+.3, z: Math.random()*.85+.15,
       tw: Math.random()*6.283, sp: .003+Math.random()*.007,
-      drift: .006+Math.random()*.028, c: COLORS[(Math.random()*COLORS.length)|0]
+      drift: .02+Math.random()*.07, ang: Math.random()*6.283, c: COLORS[(Math.random()*COLORS.length)|0]
     }));
     const defs = [
       [.10,.20,26,'#e9d5ff','#7e22ce',true,.9],[.88,.16,18,'#f5d0fe','#a21caf',false,.7],
@@ -151,7 +151,7 @@ function initParticles() {
       [.95,.52,12,'#e9d5ff','#a855f7',false,.6]
     ];
     planets = defs.map(d => ({ fx:d[0], fy:d[1], r:d[2]*(fine?1:.72), img:planetSprite(d[2]*(fine?1:.72),d[3],d[4],d[5]),
-      z:d[6], ox:0, oy:0, vx:0, vy:0, ph:Math.random()*6.283 }));
+      z:d[6], ox:0, oy:0, vx:0, vy:0, ph:Math.random()*6.283, fx2:.6+Math.random()*.9, fy2:.5+Math.random()*.9, amp:16+Math.random()*20 }));
   }
 
   function spawnMeteor() {
@@ -178,8 +178,8 @@ function initParticles() {
 
     // Planets: drift, parallax, attracted toward pointer, spring home when it leaves.
     for (const p of planets) {
-      p.ph += .00055*dt;
-      const hx = p.fx*W + Math.sin(p.ph)*7*p.z, hy = p.fy*H + Math.cos(p.ph*.8)*5*p.z;
+      p.ph += .0011*dt;
+      const hx = p.fx*W + Math.sin(p.ph*p.fx2)*p.amp*p.z, hy = p.fy*H + Math.cos(p.ph*p.fy2)*p.amp*.75*p.z;
       let ax = -p.ox*.006, ay = -p.oy*.006;
       if (pointer.active) {
         const dx = pointer.x-(hx+p.ox), dy = pointer.y-(hy+p.oy), d = Math.hypot(dx,dy) || 1;
@@ -197,7 +197,7 @@ function initParticles() {
     // Stars: home position + spring offset; nearby stars gather toward pointer, release on leave.
     for (const s of stars) {
       s.tw += s.sp*dt;
-      s.hx -= s.drift*s.z*dt; if (s.hx < -6) { s.hx = W+6; s.hy = Math.random()*H; }
+      s.hx += Math.cos(s.ang)*s.drift*s.z*dt; s.hy += Math.sin(s.ang)*s.drift*s.z*dt; if (s.hx < -6) s.hx = W+6; if (s.hx > W+6) s.hx = -6; if (s.hy < -6) s.hy = H+6; if (s.hy > H+6) s.hy = -6;
       let ax = -s.ox*.010, ay = -s.oy*.010, near = 0;
       if (pointer.active) {
         const dx = pointer.x-(s.hx+s.ox), dy = pointer.y-(s.hy+s.oy), d2 = dx*dx+dy*dy;
