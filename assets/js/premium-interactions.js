@@ -134,10 +134,19 @@ function initParticles() {
   }
 
   function resize() {
-    W = innerWidth; H = innerHeight;
+    const nw = innerWidth, nh = innerHeight;
+    // Mobile URL-bar show/hide fires resize with height-only change:
+    // regenerating stars/planets then makes the whole background jump/freeze.
+    if (W && nw === W && Math.abs(nh - H) < 180) return;
+    const sx = W ? nw / W : 1, sy = H ? nh / H : 1;
+    W = nw; H = nh;
     canvas.width = Math.round(W*dpr); canvas.height = Math.round(H*dpr);
     canvas.style.width = W+'px'; canvas.style.height = H+'px';
     ctx.setTransform(dpr,0,0,dpr,0,0);
+    if (stars.length) { // preserve field on real resize, just scale positions
+      for (const s of stars) { s.hx *= sx; s.hy *= sy; }
+      return;
+    }
     const n = Math.min(fine ? 230 : 140, Math.round(W*H/(fine ? 7600 : 9000)));
     stars = Array.from({length:n}, () => ({
       hx: Math.random()*W, hy: Math.random()*H, ox: 0, oy: 0, vx: 0, vy: 0,
@@ -185,7 +194,7 @@ function initParticles() {
       if (pointer.active) {
         const dx = pointer.x-(hx+p.ox), dy = pointer.y-(hy+p.oy), d = Math.hypot(dx,dy) || 1;
         const pull = Math.max(0, 1-d/(R*2.6)) * .018 * p.z;
-        ax += dx/d*pull*10; ay += dy/d*pull*10;
+        ax += dx/d*pull*4; ay += dy/d*pull*4;
       }
       p.vx = (p.vx+ax*dt)*Math.pow(.955,dt); p.vy = (p.vy+ay*dt)*Math.pow(.955,dt);
       p.ox += p.vx*dt; p.oy += p.vy*dt;
