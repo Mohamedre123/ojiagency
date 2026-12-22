@@ -2743,3 +2743,8 @@ a{text-decoration:none}
 
 /* v16: Builder middle title line on one line like Brain structure */
 @media(max-width:700px){.builder-title-line{display:inline-block;white-space:nowrap;font-size:.86em}}
+
+/* v17: mobile systems carousel only — arrows sit in side gutters, never over card text */
+@media(max-width:700px){
+ .carousel-wrap>.systems-grid{padding-inline:3.3rem!important;scroll-padding-inline:3.3rem!important}
+}
