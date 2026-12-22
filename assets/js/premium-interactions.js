@@ -88,116 +88,55 @@ document.addEventListener('DOMContentLoaded', () => {
    PARTICLES CANVAS
 ───────────────────────────────────────────── */
 function initParticles() {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  /* On phones the canvas repaints full-screen on every frame for an effect
-     that is barely visible at that size — it was the main source of the
-     dropped frames while scrolling. Desktop keeps it exactly as it was. */
-  if (window.innerWidth < 900) return;
-
-  const isMobile = window.innerWidth < 768;
-
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const canvas = document.createElement('canvas');
   canvas.id = 'oji-canvas';
+  canvas.setAttribute('aria-hidden','true');
   document.body.prepend(canvas);
-
   const ctx = canvas.getContext('2d');
   const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-  let W, H, particles = [];
-
-  const COUNT      = isMobile ? 28 : 55;
-  const LINK_DIST  = isMobile ? 0   : 110;
-  const LINK_DIST2 = LINK_DIST * LINK_DIST;
-  const TARGET_FPS = isMobile ? 30 : 60;
-  const FRAME_MS   = 1000 / TARGET_FPS;
-  const COLORS = ['rgba(166,74,201,', 'rgba(106,27,154,', 'rgba(59,13,79,'];
-
-  function resize() {
-    W = window.innerWidth;
-    H = window.innerHeight;
-    canvas.width  = W * dpr;
-    canvas.height = H * dpr;
-    canvas.style.width  = W + 'px';
-    canvas.style.height = H + 'px';
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-
-  function createParticle() {
-    return {
-      x: Math.random() * W,
-      y: Math.random() * H,
-      r: Math.random() * 1.8 + 0.4,
-      dx: (Math.random() - 0.5) * 0.35,
-      dy: (Math.random() - 0.5) * 0.35,
-      color: COLORS[Math.floor(Math.random() * COLORS.length)],
-      opacity: Math.random() * 0.5 + 0.1,
-      life: Math.random()
-    };
-  }
-
-  function init() {
-    resize();
-    particles = Array.from({ length: COUNT }, createParticle);
-  }
-
-  let lastT = 0;
-  function draw(t) {
-    if (t - lastT < FRAME_MS) { requestAnimationFrame(draw); return; }
-    lastT = t;
-    ctx.clearRect(0, 0, W, H);
-
-    for (let i = 0; i < particles.length; i++) {
-      const p = particles[i];
-      p.x += p.dx;
-      p.y += p.dy;
-      p.life += 0.003;
-      p.opacity = 0.1 + Math.sin(p.life) * 0.25;
-
-      if (p.x < -10) p.x = W + 10;
-      else if (p.x > W + 10) p.x = -10;
-      if (p.y < -10) p.y = H + 10;
-      else if (p.y > H + 10) p.y = -10;
-
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = p.color + p.opacity + ')';
-      ctx.fill();
-    }
-
-    if (LINK_DIST > 0) {
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-          const dx = particles[i].x - particles[j].x;
-          const dy = particles[i].y - particles[j].y;
-          const d2 = dx * dx + dy * dy;
-          if (d2 < LINK_DIST2) {
-            const alpha = (1 - Math.sqrt(d2) / LINK_DIST) * 0.08;
-            ctx.beginPath();
-            ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(166,74,201,${alpha})`;
-            ctx.lineWidth = 0.6;
-            ctx.stroke();
-          }
-        }
-      }
-    }
-
+  let W,H,stars=[],meteors=[],mouse={x:-9999,y:-9999,tx:-9999,ty:-9999};
+  function resize(){W=innerWidth;H=innerHeight;canvas.width=W*dpr;canvas.height=H*dpr;canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
+    const n=Math.min(240,Math.round(W*H/9000));
+    stars=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.3,z:Math.random()*.8+.2,tw:Math.random()*6.28,sp:Math.random()*.015+.004,hue:Math.random()<.25?'201,154,214':'255,255,255'}));}
+  function spawnMeteor(){meteors.push({x:Math.random()*W*.8+W*.15,y:Math.random()*H*.35,vx:-(Math.random()*5+6),vy:Math.random()*3+3,life:1});}
+  let lastMeteor=0,lastT=0;
+  function draw(t){
     requestAnimationFrame(draw);
+    if(document.hidden) return;
+    if(t-lastT<16) return; lastT=t;
+    mouse.x+=(mouse.tx-mouse.x)*.06; mouse.y+=(mouse.ty-mouse.y)*.06;
+    ctx.clearRect(0,0,W,H);
+    const px=(mouse.x/W-.5),py=(mouse.y/H-.5);
+    for(const s of stars){
+      s.tw+=s.sp; s.x-=s.z*.06; if(s.x<-4){s.x=W+4;s.y=Math.random()*H}
+      const dx=s.x-mouse.x,dy=s.y-mouse.y,d2=dx*dx+dy*dy;
+      const near=d2<22500?(1-Math.sqrt(d2)/150):0;
+      const a=.35+.65*Math.abs(Math.sin(s.tw))+near*.6;
+      const x=s.x-px*26*s.z+dx*(near*.12), y=s.y-py*26*s.z+dy*(near*.12);
+      ctx.beginPath();ctx.arc(x,y,s.r+near*1.4,0,6.283);
+      ctx.fillStyle=`rgba(${s.hue},${Math.min(1,a)})`;
+      ctx.shadowBlur=near*14+s.r*3;ctx.shadowColor='rgba(140,57,159,.9)';ctx.fill();ctx.shadowBlur=0;
+      if(near>.45){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(mouse.x,mouse.y);ctx.strokeStyle=`rgba(140,57,159,${near*.28})`;ctx.lineWidth=.6;ctx.stroke();}
+    }
+    if(!reduced && t-lastMeteor>2600+Math.random()*2600){spawnMeteor();lastMeteor=t;}
+    meteors=meteors.filter(m=>m.life>0&&m.x>-220&&m.y<H+220);
+    for(const m of meteors){
+      m.x+=m.vx;m.y+=m.vy;m.life-=.008;
+      const tx=m.x-m.vx*16,ty=m.y-m.vy*16;
+      const g=ctx.createLinearGradient(m.x,m.y,tx,ty);
+      g.addColorStop(0,`rgba(255,255,255,${.95*m.life})`);g.addColorStop(.25,`rgba(201,154,214,${.7*m.life})`);g.addColorStop(1,'rgba(110,24,136,0)');
+      ctx.beginPath();ctx.moveTo(m.x,m.y);ctx.lineTo(tx,ty);ctx.strokeStyle=g;ctx.lineWidth=2;ctx.lineCap='round';ctx.shadowBlur=12;ctx.shadowColor='rgba(140,57,159,.9)';ctx.stroke();ctx.shadowBlur=0;
+    }
   }
-
-  let resizeTimer;
-  window.addEventListener('resize', () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(resize, 150);
-  }, { passive: true });
-
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) { lastT = 0; requestAnimationFrame(draw); }
+  addEventListener('mousemove',e=>{mouse.tx=e.clientX;mouse.ty=e.clientY},{passive:true});
+  addEventListener('touchmove',e=>{if(e.touches[0]){mouse.tx=e.touches[0].clientX;mouse.ty=e.touches[0].clientY}},{passive:true});
+  let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(resize,150)},{passive:true});
+  resize();requestAnimationFrame(draw);
+  // card spotlight follows mouse
+  document.querySelectorAll('.system-card,.portfolio-strip a,.svc-card,.feature-card').forEach(c=>{
+    c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');c.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')},{passive:true});
   });
-
-  init();
-  requestAnimationFrame(draw);
 }
 
 /* ─────────────────────────────────────────────
