@@ -2612,3 +2612,16 @@ section,.section,.hero,.features-strip,.packages-section,.cta-section,.stats-bar
  .systems-grid>*{flex-basis:calc(50% - .45rem)}
  .cards-grid>*,.features-grid>*,.services-grid>*,.testimonials-grid>*,.packages-grid>*,.q-packages-grid>*,.why-grid>*,.portfolio-grid>.portfolio-card,.home-portfolio>.portfolio-card{flex-basis:100%}
 }
+
+/* ===== v7 portfolio grid restore: normal card widths, centred ===== */
+.portfolio-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:1.6rem!important;max-width:1180px!important;width:100%;margin-inline:auto!important;padding-inline:1.2rem;box-sizing:border-box}
+.portfolio-grid>.portfolio-card{flex:none!important;width:auto!important;max-width:none!important;min-width:0}
+.home-portfolio{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:980px!important}
+.portfolio-card .portfolio-img{height:220px}
+.home-portfolio .portfolio-img{height:230px}
+@media(max-width:1024px){.portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:700px){.portfolio-grid,.home-portfolio{grid-template-columns:minmax(0,1fr)!important;max-width:480px!important;padding-inline:.95rem;gap:1.1rem}.portfolio-card .portfolio-img,.home-portfolio .portfolio-img{height:200px}}
+/* home projects side by side at every width, like originally */
+.home-portfolio{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+@media(max-width:700px){.home-portfolio{max-width:100%!important;padding-inline:.7rem;gap:.7rem}.home-portfolio .portfolio-img{height:120px}.home-portfolio .portfolio-body{padding:.9rem}.home-portfolio .portfolio-body h3{font-size:1rem}.home-portfolio .portfolio-body p{font-size:.75rem}.home-portfolio .portfolio-stats{gap:.5rem}.home-portfolio .p-stat-num{font-size:1rem}.home-portfolio .portfolio-actions{gap:.4rem}.home-portfolio .btn-gallery,.home-portfolio .btn-visit{font-size:.72rem;padding:.55rem .3rem}}
+@media(max-width:700px){.home-portfolio .portfolio-actions{flex-direction:column}.home-portfolio .btn-gallery,.home-portfolio .btn-visit{width:100%;justify-content:center;text-align:center}.home-portfolio .portfolio-stats{flex-wrap:wrap;justify-content:center}}
