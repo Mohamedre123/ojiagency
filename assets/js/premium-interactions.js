@@ -90,10 +90,6 @@ document.addEventListener('DOMContentLoaded', () => {
 function initParticles() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  /* On phones the canvas repaints full-screen on every frame for an effect
-     that is barely visible at that size — it was the main source of the
-     dropped frames while scrolling. Desktop keeps it exactly as it was. */
-  if (window.innerWidth < 1200) return;
 
   const isMobile = window.innerWidth < 768;
 
@@ -102,13 +98,13 @@ function initParticles() {
   document.body.prepend(canvas);
 
   const ctx = canvas.getContext('2d');
-  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1 : 1.25);
   let W, H, particles = [];
 
-  const COUNT      = isMobile ? 28 : 55;
-  const LINK_DIST  = isMobile ? 0   : 110;
+  const COUNT      = isMobile ? 22 : 42;
+  const LINK_DIST  = isMobile ? 0   : 90;
   const LINK_DIST2 = LINK_DIST * LINK_DIST;
-  const TARGET_FPS = isMobile ? 30 : 60;
+  const TARGET_FPS = 30;
   const FRAME_MS   = 1000 / TARGET_FPS;
   const COLORS = ['rgba(166,74,201,', 'rgba(106,27,154,', 'rgba(59,13,79,'];
 
@@ -127,8 +123,8 @@ function initParticles() {
       x: Math.random() * W,
       y: Math.random() * H,
       r: Math.random() * 1.8 + 0.4,
-      dx: (Math.random() - 0.5) * 0.35,
-      dy: (Math.random() - 0.5) * 0.35,
+      dx: (Math.random() - 0.5) * 0.55,
+      dy: (Math.random() - 0.5) * 0.55,
       color: COLORS[Math.floor(Math.random() * COLORS.length)],
       opacity: Math.random() * 0.5 + 0.1,
       life: Math.random()
@@ -140,11 +136,32 @@ function initParticles() {
     particles = Array.from({ length: COUNT }, createParticle);
   }
 
+  const planets = Array.from({ length: isMobile ? 3 : 5 }, function (_, i) {
+    return { x: Math.random(), y: Math.random(), r: 26 + Math.random() * 46,
+             dx: (Math.random() - 0.5) * 0.00035, dy: (Math.random() - 0.5) * 0.00025,
+             hue: ['166,74,201', '106,27,154', '224,138,194'][i % 3] };
+  });
+
   let lastT = 0;
   function draw(t) {
+    if (document.hidden) { requestAnimationFrame(draw); return; }
     if (t - lastT < FRAME_MS) { requestAnimationFrame(draw); return; }
     lastT = t;
     ctx.clearRect(0, 0, W, H);
+
+    for (let i = 0; i < planets.length; i++) {
+      const pl = planets[i];
+      pl.x += pl.dx; pl.y += pl.dy;
+      if (pl.x < -0.15) pl.x = 1.15; else if (pl.x > 1.15) pl.x = -0.15;
+      if (pl.y < -0.15) pl.y = 1.15; else if (pl.y > 1.15) pl.y = -0.15;
+      const px = pl.x * W, py = pl.y * H;
+      const g = ctx.createRadialGradient(px - pl.r * 0.35, py - pl.r * 0.35, pl.r * 0.1, px, py, pl.r);
+      g.addColorStop(0, 'rgba(' + pl.hue + ',0.30)');
+      g.addColorStop(0.7, 'rgba(' + pl.hue + ',0.10)');
+      g.addColorStop(1, 'rgba(' + pl.hue + ',0)');
+      ctx.beginPath(); ctx.arc(px, py, pl.r, 0, Math.PI * 2);
+      ctx.fillStyle = g; ctx.fill();
+    }
 
     for (let i = 0; i < particles.length; i++) {
       const p = particles[i];

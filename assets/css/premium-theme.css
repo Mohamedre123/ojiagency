@@ -2971,3 +2971,23 @@ a{text-decoration:none}
 }
 html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.gv-stage img{transition:none}}
+
+/* OJI v20 2026-12-29g — phone: fixed side arrows while scrolling, equal card heights */
+@media(max-width:700px){
+ .carousel-wrap>.portfolio-grid{padding-inline:2.75rem!important;scroll-padding-inline:2.75rem!important;align-items:stretch!important}
+ .portfolio-grid>.portfolio-card{align-self:stretch;height:auto!important;scroll-snap-align:start!important}
+ .carousel-wrap.carousel-active .carousel-arrow{position:fixed;top:50dvh;transform:translateY(-50%);z-index:60}
+ .carousel-wrap.carousel-active .carousel-prev{right:.3rem}
+ .carousel-wrap.carousel-active .carousel-next{left:.3rem}
+}
+
+/* OJI v20b — animated background restored on ALL pages/sizes, light:
+   aurora transform/opacity only (no blur, no background-position repaint),
+   particles canvas capped in premium-interactions.js */
+.bg-aurora{display:block!important;position:fixed;inset:-12%;z-index:0;pointer-events:none;
+ background:radial-gradient(ellipse 90% 65% at 12% 0%,rgba(166,74,201,.20) 0%,transparent 60%),
+            radial-gradient(ellipse 70% 60% at 92% 105%,rgba(91,42,134,.30) 0%,transparent 58%);
+ animation:aurora-light 18s ease-in-out infinite alternate;will-change:transform,opacity}
+@keyframes aurora-light{0%{transform:scale(1) translate(0,0);opacity:.75}100%{transform:scale(1.07) translate(-1.5%,1.5%);opacity:1}}
+#oji-canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.bg-aurora{animation:none}}
