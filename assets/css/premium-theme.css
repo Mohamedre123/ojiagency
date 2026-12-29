@@ -3061,3 +3061,8 @@ html{scroll-behavior:smooth}
  .home-portfolio .portfolio-img{height:200px!important}
  .home-carousel-wrap.carousel-active .carousel-arrow{position:fixed;top:50dvh;transform:translateY(-50%);z-index:60}
 }
+
+/* OJI v31 — package features: excluded = whole line struck + X */
+.pkg-features li.not-included,.pkg-features-list li.not-included{color:var(--text-subtle)}
+.pkg-features li.not-included span,.pkg-features-list li.not-included span{text-decoration:line-through;text-decoration-thickness:1px;opacity:.6}
+.pkg-features li.not-included::before,.pkg-features-list li.not-included::before{content:'✕';background:none;color:#f87171;font-size:.8rem;font-weight:700;text-align:center;line-height:16px}
