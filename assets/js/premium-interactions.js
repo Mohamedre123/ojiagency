@@ -697,7 +697,7 @@ window.addEventListener('load', function () {
           '<div class="oji-lb-frame"><img alt="" decoding="async" draggable="false"></div>' +
           '<button type="button" class="oji-lb-arrow oji-lb-next" aria-label="التالي">&#8592;</button>' +
           '<span class="oji-lb-count"></span>' +
-          '<span class="oji-lb-hint">دوس على الصورة للتقليب · دوس مرتين للتكبير</span>';
+          '<span class="oji-lb-hint">دوس على الصورة للتقليب · دوس مرتين للتكبير · دوس بره الصورة للخروج</span>';
         document.body.appendChild(lb);
         lbImg = lb.querySelector('img');
         lbCount = lb.querySelector('.oji-lb-count');
@@ -708,7 +708,7 @@ window.addEventListener('load', function () {
           zoom = zoom > 1 ? 1 : 2.4; panX = 0; panY = 0;
           lbImg.style.transition = 'transform .32s ease'; applyZoom();
         });
-        lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+        lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('oji-lb-frame')) closeLb(); });
         var downX = null, downY = null, moved = false, lastTap = 0, pinchD = 0;
         lbImg.addEventListener('pointerdown', function (e) {
           downX = e.clientX; downY = e.clientY; moved = false;
@@ -791,6 +791,25 @@ window.addEventListener('load', function () {
     sync(); preload(1); preload(srcs.length - 1);
   }
   function init() { document.querySelectorAll('.project-gallery').forEach(build); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+/* OJI v28 — whole project card opens the project (text or image),
+   buttons keep their own actions. */
+(function () {
+  function init() {
+    document.querySelectorAll('.portfolio-card').forEach(function (card) {
+      var link = card.querySelector('.btn-gallery') || card.querySelector('.portfolio-img');
+      if (!link) return;
+      card.classList.add('card-clickable');
+      card.addEventListener('click', function (e) {
+        if (e.target.closest('a,button')) return;
+        if (window.getSelection && String(window.getSelection())) return;
+        window.location.href = link.href;
+      });
+    });
+  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();

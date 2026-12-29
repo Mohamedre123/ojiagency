@@ -3027,3 +3027,7 @@ html{scroll-behavior:smooth}
    border:1.5px solid rgba(192,132,252,.65)!important;color:#f3e8ff!important}
  .cta-nowrap{white-space:nowrap}
 }
+
+/* OJI v28 */
+.portfolio-card.card-clickable{cursor:pointer}
+.oji-lb-frame{cursor:zoom-out}
