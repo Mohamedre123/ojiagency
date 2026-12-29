@@ -2703,7 +2703,7 @@ a{text-decoration:none}
  .carousel-wrap>.systems-grid,.carousel-wrap>.cards-grid,.carousel-wrap>.features-grid,.carousel-wrap>.services-grid,.carousel-wrap>.testimonials-grid,.carousel-wrap>.packages-grid,.carousel-wrap>.q-packages-grid,.carousel-wrap>.why-grid,.carousel-wrap>.portfolio-grid,.carousel-wrap>.home-portfolio{
   padding-inline:3rem!important;scroll-padding-inline:3rem!important}
  .carousel-arrows{display:block!important;margin:0!important}
- .car-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:6;width:38px;height:38px;font-size:1.35rem;background:linear-gradient(135deg,rgba(56,2,101,.92),rgba(110,24,136,.92) 55%,rgba(140,57,159,.92))}
+ .car-arrow{position:absolute;top:118px;transform:translateY(-50%);z-index:6;width:38px;height:38px;font-size:1.35rem;background:linear-gradient(135deg,rgba(56,2,101,.92),rgba(110,24,136,.92) 55%,rgba(140,57,159,.92))}
  .car-arrow[data-dir="next"]{left:5px}
  .car-arrow[data-dir="prev"]{right:5px}
  .car-arrow:active{transform:translateY(-50%) scale(.94)}
@@ -2782,3 +2782,42 @@ a{text-decoration:none}
 .stats-bar .stat-num{font-size:clamp(1.5rem,4.5vw,2.6rem);line-height:1.25;overflow-wrap:break-word;}
 .p-stat-num{overflow-wrap:break-word;}
 @media (max-width:640px){.stats-bar .stat-num{font-size:1.45rem;}.p-stat-num{font-size:1.05rem;}}
+
+/* OJI portfolio fixes 2026-12-29b */
+/* stats: no overlap, wraps cleanly on phone + desktop */
+.portfolio-stats{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;justify-items:center;text-align:center}
+.portfolio-stats>div{min-width:0;padding-inline:.15rem}
+.p-stat-num{font-size:clamp(.92rem,2.6vw,1.18rem)!important;line-height:1.45!important;overflow-wrap:break-word}
+.p-stat-label{display:block;font-size:.68rem;line-height:1.6;margin-top:.15rem;overflow-wrap:break-word}
+/* desktop grid: rows always full, no empty space beside cards */
+@media(min-width:701px){
+ .portfolio-grid{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:1.6rem!important;max-width:1180px!important}
+ .portfolio-grid>.portfolio-card{grid-column:span 2}
+ .portfolio-grid.count-2>.portfolio-card,.portfolio-grid.count-4>.portfolio-card{grid-column:span 3}
+ .portfolio-grid.count-5>.portfolio-card:nth-child(4),.portfolio-grid.count-5>.portfolio-card:nth-child(5){grid-column:span 3}
+ .portfolio-grid.count-1>.portfolio-card{grid-column:2/span 4}
+}
+@media(min-width:701px) and (max-width:1024px){
+ .portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .portfolio-grid>.portfolio-card{grid-column:auto!important}
+ .portfolio-grid.count-5>.portfolio-card:last-child{grid-column:1/-1!important;max-width:calc(50% - .8rem);justify-self:center;width:100%}
+}
+/* phone only: swipe carousel with side arrows clear of text */
+.carousel-arrow{display:none}
+@media(max-width:700px){
+ .carousel-wrap{position:relative}
+ .portfolio-grid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:1rem!important;max-width:100%!important;padding:.4rem 3rem 1rem!important;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+ .portfolio-grid::-webkit-scrollbar{display:none}
+ .portfolio-grid>.portfolio-card{flex:0 0 100%;scroll-snap-align:center;min-width:0}
+ .carousel-arrow{display:flex;align-items:center;justify-content:center;position:absolute;top:118px;transform:translateY(-50%);z-index:5;width:38px;height:38px;border-radius:50%;border:1px solid rgba(192,132,252,.45);background:rgba(20,8,32,.82);color:#e9d5ff;font-size:1.05rem;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+ .carousel-prev{right:.35rem} .carousel-next{left:.35rem}
+ .portfolio-body{padding:1.15rem}
+ .p-stat-num{font-size:.95rem!important}
+}
+/* performance: drop heavy blur/paint on cards, lighter hover */
+.portfolio-card,.g-card,.stat-item{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.portfolio-card{transition:transform .25s ease,border-color .25s ease!important}
+.portfolio-card:hover{transform:translateY(-4px)}
+.portfolio-img img{transition:transform .3s ease}
+@media(hover:none){.portfolio-card:hover{transform:none}.portfolio-card:hover .portfolio-img img{transform:none}}
+@media(prefers-reduced-motion:reduce){.portfolio-grid{scroll-behavior:auto}*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
