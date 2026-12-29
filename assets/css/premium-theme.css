@@ -3065,7 +3065,7 @@ html{scroll-behavior:smooth}
 /* OJI v31 — package features: excluded = whole line struck + X */
 .pkg-features li.not-included,.pkg-features-list li.not-included{color:var(--text-subtle)}
 .pkg-features li.not-included span,.pkg-features-list li.not-included span{text-decoration:line-through;text-decoration-thickness:1px;opacity:.6}
-.pkg-features li.not-included::before,.pkg-features-list li.not-included::before{content:'✕';background:none;color:#f87171;font-size:.8rem;font-weight:700;text-align:center;line-height:16px}
+.pkg-features li.not-included::before,.pkg-features-list li.not-included::before{content:'✕'!important;background:rgba(239,68,68,.15)!important;color:#f87171!important;font-size:.8rem;font-weight:900}
 
 /* OJI v32 — campaign line: one tidy line, budget note as soft pill (not excluded/stacked) */
 .campaign-line{display:inline-flex;align-items:center;flex-wrap:wrap;gap:.35rem .6rem;line-height:1.7}
