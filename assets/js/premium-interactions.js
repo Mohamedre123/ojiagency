@@ -43,7 +43,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ── Mobile Sidebar ── */
   initSidebar();
-  initCarouselArrows();
 
   /* ── Floating WhatsApp Button (all pages) ── */
   initFloatingWhatsApp();
@@ -89,170 +88,116 @@ document.addEventListener('DOMContentLoaded', () => {
    PARTICLES CANVAS
 ───────────────────────────────────────────── */
 function initParticles() {
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  /* On phones the canvas repaints full-screen on every frame for an effect
+     that is barely visible at that size — it was the main source of the
+     dropped frames while scrolling. Desktop keeps it exactly as it was. */
+  if (window.innerWidth < 900) return;
+
+  const isMobile = window.innerWidth < 768;
+
   const canvas = document.createElement('canvas');
   canvas.id = 'oji-canvas';
-  canvas.setAttribute('aria-hidden','true');
   document.body.prepend(canvas);
-  const ctx = canvas.getContext('2d', { alpha: true });
-  const fine = window.matchMedia('(pointer: fine)').matches;
-  const dpr = Math.min(window.devicePixelRatio || 1, fine ? 1.25 : 1);
-  let W = 0, H = 0, stars = [], planets = [], meteors = [];
-  const pointer = { x: -9999, y: -9999, active: false };
-  const COLORS = ['255,255,255','255,255,255','255,255,255','216,180,254','201,154,214','167,139,250'];
 
-  // Pre-rendered glow sprite: no shadowBlur in the frame loop (that was the frame-drop source).
-  const glow = document.createElement('canvas'); glow.width = glow.height = 64;
-  const gtx = glow.getContext('2d');
-  const gg = gtx.createRadialGradient(32,32,0,32,32,32);
-  gg.addColorStop(0,'rgba(216,180,254,.85)'); gg.addColorStop(.35,'rgba(140,57,159,.35)'); gg.addColorStop(1,'rgba(110,24,136,0)');
-  gtx.fillStyle = gg; gtx.fillRect(0,0,64,64);
+  const ctx = canvas.getContext('2d');
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  let W, H, particles = [];
 
-  function planetSprite(r, c1, c2, ring) {
-    const s = Math.ceil(r * (ring ? 5.2 : 4.0));
-    const c = document.createElement('canvas'); c.width = c.height = s;
-    const x = c.getContext('2d'), cx = s/2, cy = s/2;
-    const halo = x.createRadialGradient(cx,cy,r*.6,cx,cy,r*1.9);
-    halo.addColorStop(0,'rgba(140,57,159,.28)'); halo.addColorStop(1,'rgba(110,24,136,0)');
-    x.fillStyle = halo; x.beginPath(); x.arc(cx,cy,r*1.9,0,6.283); x.fill();
-    const body = x.createRadialGradient(cx-r*.45,cy-r*.5,r*.15,cx,cy,r*1.15);
-    body.addColorStop(0,c1); body.addColorStop(.55,c2); body.addColorStop(1,'#160a24');
-    x.fillStyle = body; x.beginPath(); x.arc(cx,cy,r,0,6.283); x.fill();
-    x.save(); x.beginPath(); x.arc(cx,cy,r,0,6.283); x.clip();
-    x.fillStyle = 'rgba(255,255,255,.10)';
-    for (let i=-2;i<3;i++){ x.beginPath(); x.ellipse(cx, cy+i*r*.34, r, r*.13, -.18, 0, 6.283); x.fill(); }
-    x.restore();
-    if (ring) {
-      x.save(); x.translate(cx,cy); x.rotate(-.32);
-      x.strokeStyle='rgba(216,180,254,.75)'; x.lineWidth=Math.max(1.4,r*.10);
-      x.beginPath(); x.ellipse(0,0,r*1.85,r*.48,0,0,6.283); x.stroke();
-      x.strokeStyle='rgba(140,57,159,.45)'; x.lineWidth=Math.max(1,r*.06);
-      x.beginPath(); x.ellipse(0,0,r*2.2,r*.58,0,0,6.283); x.stroke();
-      x.restore();
-    }
-    return c;
-  }
+  const COUNT      = isMobile ? 28 : 55;
+  const LINK_DIST  = isMobile ? 0   : 110;
+  const LINK_DIST2 = LINK_DIST * LINK_DIST;
+  const TARGET_FPS = isMobile ? 30 : 60;
+  const FRAME_MS   = 1000 / TARGET_FPS;
+  const COLORS = ['rgba(166,74,201,', 'rgba(106,27,154,', 'rgba(59,13,79,'];
 
   function resize() {
-    const nw = innerWidth, nh = innerHeight;
-    // Mobile URL-bar show/hide fires resize with height-only change:
-    // regenerating stars/planets then makes the whole background jump/freeze.
-    if (W && nw === W && Math.abs(nh - H) < 180) return;
-    const sx = W ? nw / W : 1, sy = H ? nh / H : 1;
-    W = nw; H = nh;
-    canvas.width = Math.round(W*dpr); canvas.height = Math.round(H*dpr);
-    canvas.style.width = W+'px'; canvas.style.height = H+'px';
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-    if (stars.length) { // preserve field on real resize, just scale positions
-      for (const s of stars) { s.hx *= sx; s.hy *= sy; }
-      return;
-    }
-    const n = Math.min(fine ? 230 : 140, Math.round(W*H/(fine ? 7600 : 9000)));
-    stars = Array.from({length:n}, () => ({
-      hx: Math.random()*W, hy: Math.random()*H, ox: 0, oy: 0, vx: 0, vy: 0,
-      r: Math.random()*1.15+.3, z: Math.random()*.85+.15,
-      tw: Math.random()*6.283, sp: .003+Math.random()*.007,
-      drift: .02+Math.random()*.07, ang: Math.random()*6.283, c: COLORS[(Math.random()*COLORS.length)|0]
-    }));
-    const defs = [
-      [.10,.20,26,'#e9d5ff','#7e22ce',true,.9],[.88,.16,18,'#f5d0fe','#a21caf',false,.7],
-      [.80,.78,34,'#ddd6fe','#6d28d9',true,.55],[.16,.84,15,'#fae8ff','#9333ea',false,.8],
-      [.58,.10,11,'#ede9fe','#8b5cf6',false,.65],[.38,.92,20,'#f3e8ff','#7c3aed',true,.45],
-      [.95,.52,12,'#e9d5ff','#a855f7',false,.6]
-    ];
-    planets = defs.map(d => ({ fx:d[0], fy:d[1], r:d[2]*(fine?1:.72), img:planetSprite(d[2]*(fine?1:.72),d[3],d[4],d[5]),
-      z:d[6], ox:0, oy:0, vx:0, vy:0, ph:Math.random()*6.283, fx2:.6+Math.random()*.9, fy2:.5+Math.random()*.9, amp:16+Math.random()*20 }));
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width  = W * dpr;
+    canvas.height = H * dpr;
+    canvas.style.width  = W + 'px';
+    canvas.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  function spawnMeteor() {
-    // Real meteors: any direction, fast, brief.
-    const ang = Math.random()*Math.PI*2;
-    const sp = 5.5 + Math.random()*4.5;
-    const edge = (Math.random()*4)|0;
-    let x, y;
-    if (edge===0){ x=Math.random()*W; y=-30; } else if (edge===1){ x=W+30; y=Math.random()*H; }
-    else if (edge===2){ x=Math.random()*W; y=H+30; } else { x=-30; y=Math.random()*H; }
-    // Bias the heading into the screen so it crosses the view.
-    const toCx = W/2-x, toCy = H/2-y, base = Math.atan2(toCy,toCx);
-    const a = base + (Math.random()-.5)*1.5;
-    meteors.push({ x, y, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp, life: 1, decay: .006+Math.random()*.007, len: 16+Math.random()*14 });
+  function createParticle() {
+    return {
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: Math.random() * 1.8 + 0.4,
+      dx: (Math.random() - 0.5) * 0.35,
+      dy: (Math.random() - 0.5) * 0.35,
+      color: COLORS[Math.floor(Math.random() * COLORS.length)],
+      opacity: Math.random() * 0.5 + 0.1,
+      life: Math.random()
+    };
   }
 
-  let last = 0, nextMeteor = 2600;
+  function init() {
+    resize();
+    particles = Array.from({ length: COUNT }, createParticle);
+  }
+
+  let lastT = 0;
   function draw(t) {
+    if (t - lastT < FRAME_MS) { requestAnimationFrame(draw); return; }
+    lastT = t;
+    ctx.clearRect(0, 0, W, H);
+
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      p.x += p.dx;
+      p.y += p.dy;
+      p.life += 0.003;
+      p.opacity = 0.1 + Math.sin(p.life) * 0.25;
+
+      if (p.x < -10) p.x = W + 10;
+      else if (p.x > W + 10) p.x = -10;
+      if (p.y < -10) p.y = H + 10;
+      else if (p.y > H + 10) p.y = -10;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.color + p.opacity + ')';
+      ctx.fill();
+    }
+
+    if (LINK_DIST > 0) {
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < LINK_DIST2) {
+            const alpha = (1 - Math.sqrt(d2) / LINK_DIST) * 0.08;
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.strokeStyle = `rgba(166,74,201,${alpha})`;
+            ctx.lineWidth = 0.6;
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
     requestAnimationFrame(draw);
-    if (document.hidden || !W) { last = t; return; }
-    const dt = Math.min(2.2, Math.max(.4, (t-last)/16.667 || 1)); last = t;
-    ctx.clearRect(0,0,W,H);
-    const R = fine ? 190 : 150, R2 = R*R;
-
-    // Planets: drift, parallax, attracted toward pointer, spring home when it leaves.
-    for (const p of planets) {
-      p.ph += .0011*dt;
-      const hx = p.fx*W + Math.sin(p.ph*p.fx2)*p.amp*p.z, hy = p.fy*H + Math.cos(p.ph*p.fy2)*p.amp*.75*p.z;
-      let ax = -p.ox*.006, ay = -p.oy*.006;
-      if (pointer.active) {
-        const dx = pointer.x-(hx+p.ox), dy = pointer.y-(hy+p.oy), d = Math.hypot(dx,dy) || 1;
-        const pull = Math.max(0, 1-d/(R*2.6)) * .018 * p.z;
-        ax += dx/d*pull*4; ay += dy/d*pull*4;
-      }
-      p.vx = (p.vx+ax*dt)*Math.pow(.955,dt); p.vy = (p.vy+ay*dt)*Math.pow(.955,dt);
-      p.ox += p.vx*dt; p.oy += p.vy*dt;
-      const s = p.img.width;
-      ctx.globalAlpha = .78;
-      ctx.drawImage(p.img, hx+p.ox-s/2, hy+p.oy-s/2);
-    }
-    ctx.globalAlpha = 1;
-
-    // Stars: home position + spring offset; nearby stars gather toward pointer, release on leave.
-    for (const s of stars) {
-      s.tw += s.sp*dt;
-      s.hx += Math.cos(s.ang)*s.drift*s.z*dt; s.hy += Math.sin(s.ang)*s.drift*s.z*dt; if (s.hx < -6) s.hx = W+6; if (s.hx > W+6) s.hx = -6; if (s.hy < -6) s.hy = H+6; if (s.hy > H+6) s.hy = -6;
-      let ax = -s.ox*.010, ay = -s.oy*.010, near = 0;
-      if (pointer.active) {
-        const dx = pointer.x-(s.hx+s.ox), dy = pointer.y-(s.hy+s.oy), d2 = dx*dx+dy*dy;
-        if (d2 < R2) { const d = Math.sqrt(d2)||1; near = 1-d/R; const f = near*near*.13*s.z; ax += dx/d*f; ay += dy/d*f; }
-      }
-      s.vx = (s.vx+ax*dt)*Math.pow(.94,dt); s.vy = (s.vy+ay*dt)*Math.pow(.94,dt);
-      s.ox += s.vx*dt; s.oy += s.vy*dt;
-      const x = s.hx+s.ox, y = s.hy+s.oy;
-      const a = .38+.42*Math.abs(Math.sin(s.tw)) + near*.35;
-      if (near > .12 || s.r > 1.45) { const gs = (s.r+near*2.2)*9; ctx.globalAlpha = Math.min(.8,a); ctx.drawImage(glow,x-gs/2,y-gs/2,gs,gs); ctx.globalAlpha = 1; }
-      ctx.beginPath(); ctx.arc(x,y,s.r+near*1.1,0,6.283);
-      ctx.fillStyle = 'rgba('+s.c+','+Math.min(1,a).toFixed(3)+')'; ctx.fill();
-    }
-
-    if (!reduced) {
-      nextMeteor -= dt*16.667;
-      if (nextMeteor <= 0) { spawnMeteor(); if (Math.random()<.12) spawnMeteor(); nextMeteor = 3200+Math.random()*5200; }
-      for (let i=meteors.length-1;i>=0;i--) {
-        const m = meteors[i];
-        m.x += m.vx*dt; m.y += m.vy*dt; m.life -= m.decay*dt;
-        if (m.life <= 0 || m.x<-260 || m.x>W+260 || m.y<-260 || m.y>H+260) { meteors.splice(i,1); continue; }
-        const tx = m.x-m.vx*m.len, ty = m.y-m.vy*m.len;
-        const g = ctx.createLinearGradient(m.x,m.y,tx,ty);
-        g.addColorStop(0,'rgba(255,255,255,'+(.95*m.life).toFixed(3)+')');
-        g.addColorStop(.3,'rgba(216,180,254,'+(.65*m.life).toFixed(3)+')');
-        g.addColorStop(1,'rgba(110,24,136,0)');
-        ctx.beginPath(); ctx.moveTo(m.x,m.y); ctx.lineTo(tx,ty);
-        ctx.strokeStyle = g; ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.stroke();
-        ctx.beginPath(); ctx.arc(m.x,m.y,1.8,0,6.283); ctx.fillStyle='rgba(255,255,255,'+m.life.toFixed(3)+')'; ctx.fill();
-      }
-    }
   }
 
-  addEventListener('pointermove', e => { pointer.x=e.clientX; pointer.y=e.clientY; pointer.active=true; }, {passive:true});
-  addEventListener('pointerdown', e => { pointer.x=e.clientX; pointer.y=e.clientY; pointer.active=true; }, {passive:true});
-  const release = () => { pointer.active=false; };
-  addEventListener('pointerup', e => { if (e.pointerType!=='mouse') release(); }, {passive:true});
-  addEventListener('pointercancel', release, {passive:true});
-  document.documentElement.addEventListener('mouseleave', release);
-  addEventListener('blur', release);
-  let rt; addEventListener('resize', () => { clearTimeout(rt); rt=setTimeout(resize,140); }, {passive:true});
-  resize(); requestAnimationFrame(draw);
-  document.querySelectorAll('.system-card,.portfolio-strip a,.svc-card,.feature-card,.portfolio-card').forEach(c=>{
-    c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');c.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')},{passive:true});
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(resize, 150);
+  }, { passive: true });
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) { lastT = 0; requestAnimationFrame(draw); }
   });
+
+  init();
+  requestAnimationFrame(draw);
 }
 
 /* ─────────────────────────────────────────────
@@ -313,7 +258,7 @@ function initSidebar() {
         <button class="sidebar-close" aria-label="إغلاق القائمة">×</button>
         <div class="sidebar-logo">
           <a href="${rt}index.html">
-            <img src="${rt}assets/images/logo.svg" alt="OJI Logo">
+            <img src="${rt}assets/images/Untitled (1).png" alt="OJI Logo">
           </a>
         </div>
         <nav class="sidebar-links">
@@ -342,8 +287,6 @@ function initSidebar() {
               </svg>
             </a>
             <div class="sidebar-sub">
-              <a href="${pg}raylo.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg> RayLo</a>
-              <a href="${pg}nutq.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg> نُطق</a>
               <a href="${pg}oji-brain.html">🧠 Oji Brain</a>
               <a href="${pg}oji-builder.html">⚡ Oji Builder</a>
             </div>
@@ -509,8 +452,6 @@ function injectSystemsNavLink() {
       </svg>
     </a>
     <div class="dropdown-panel">
-      <a href="${pg}raylo.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg> RayLo<span class="dp-sub">منصة الأتمتة العربية من بناء OJI</span></a>
-      <a href="${pg}nutq.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg> نُطق<span class="dp-sub">منصة نطق الأطفال من بناء OJI</span></a>
       <a href="${pg}oji-brain.html">🧠 Oji Brain<span class="dp-sub">عقل مشروعك الإبداعي بالذكاء الاصطناعي</span></a>
       <a href="${pg}oji-builder.html">⚡ Oji Builder<span class="dp-sub">من فكرة إلى موقع كامل في دقائق</span></a>
     </div>
@@ -545,24 +486,13 @@ function injectQuizNavLink() {
   menu.appendChild(li);
 }
 
-/* mobile package expand */
-document.querySelectorAll('.pkg-card').forEach(c=>{const f=c.querySelector('.pkg-features');if(!f)return;const b=document.createElement('button');b.className='pkg-more';b.textContent='عرض المزيد';b.onclick=()=>{c.classList.toggle('expanded');b.textContent=c.classList.contains('expanded')?'عرض أقل':'عرض المزيد'};f.after(b)});
-
-function initCarouselArrows(){
-  const sel='.systems-grid,.cards-grid,.features-grid,.services-grid,.testimonials-grid,.packages-grid,.q-packages-grid,.why-grid,.portfolio-grid,.home-portfolio';
-  document.querySelectorAll(sel).forEach(grid=>{
-    if(grid.children.length<2||grid.dataset.arrows)return;grid.dataset.arrows=1;
-    const wrap=document.createElement('div');wrap.className='carousel-wrap';
-    grid.before(wrap);wrap.appendChild(grid);
-    const bar=document.createElement('div');bar.className='carousel-arrows';
-    bar.innerHTML='<button type="button" class="car-arrow" data-dir="next" aria-label="التالي">&#8249;</button><button type="button" class="car-arrow" data-dir="prev" aria-label="السابق">&#8250;</button>';
-    wrap.appendChild(bar);
-    bar.addEventListener('click',e=>{
-      const btn=e.target.closest('.car-arrow');if(!btn)return;
-      const card=grid.children[0];const step=card.getBoundingClientRect().width+16;
-      const rtl=getComputedStyle(grid).direction==='rtl';
-      let dir=btn.dataset.dir==='next'?1:-1; if(rtl)dir=-dir;
-      grid.scrollBy({left:dir*step,behavior:'smooth'});
-    });
-  });
-}
+/* Fail-safe: if AOS CDN fails, never leave content invisible */
+window.addEventListener('load', function () {
+  setTimeout(function () {
+    if (typeof AOS === 'undefined') {
+      document.querySelectorAll('[data-aos]').forEach(function (el) {
+        el.style.opacity = '1'; el.style.transform = 'none';
+      });
+    }
+  }, 1200);
+});
