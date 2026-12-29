@@ -101,12 +101,12 @@ function initParticles() {
   const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1 : 1.25);
   let W, H, particles = [];
 
-  const COUNT      = isMobile ? 22 : 42;
-  const LINK_DIST  = isMobile ? 0   : 90;
+  const COUNT      = isMobile ? 40 : 75;
+  const LINK_DIST  = 0; // no constellation lines: budget goes to brighter stars + meteors
   const LINK_DIST2 = LINK_DIST * LINK_DIST;
   const TARGET_FPS = 30;
   const FRAME_MS   = 1000 / TARGET_FPS;
-  const COLORS = ['rgba(166,74,201,', 'rgba(106,27,154,', 'rgba(59,13,79,'];
+  const COLORS = ['rgba(255,255,255,', 'rgba(255,255,255,', 'rgba(240,214,255,', 'rgba(224,138,194,', 'rgba(186,120,230,'];
 
   function resize() {
     W = window.innerWidth;
@@ -122,11 +122,11 @@ function initParticles() {
     return {
       x: Math.random() * W,
       y: Math.random() * H,
-      r: Math.random() * 1.8 + 0.4,
-      dx: (Math.random() - 0.5) * 0.55,
-      dy: (Math.random() - 0.5) * 0.55,
+      r: Math.random() < 0.18 ? Math.random() * 1.4 + 1.6 : Math.random() * 1.3 + 0.5,
+      dx: (Math.random() - 0.5) * 0.9,
+      dy: (Math.random() - 0.5) * 0.9,
       color: COLORS[Math.floor(Math.random() * COLORS.length)],
-      opacity: Math.random() * 0.5 + 0.1,
+      opacity: Math.random() * 0.45 + 0.45,
       life: Math.random()
     };
   }
@@ -142,6 +142,13 @@ function initParticles() {
              hue: ['166,74,201', '106,27,154', '224,138,194'][i % 3] };
   });
 
+  let meteors = [], nextMeteor = 1200 + Math.random() * 2500;
+  function spawnMeteor() {
+    const fromLeft = Math.random() < 0.5;
+    meteors.push({ x: Math.random() * W * 0.7 + (fromLeft ? 0 : W * 0.3), y: Math.random() * H * 0.35,
+      vx: (fromLeft ? 1 : -1) * (7 + Math.random() * 5), vy: 4 + Math.random() * 3,
+      life: 0, max: 55 + Math.random() * 25 });
+  }
   let lastT = 0;
   function draw(t) {
     if (document.hidden) { requestAnimationFrame(draw); return; }
@@ -167,8 +174,8 @@ function initParticles() {
       const p = particles[i];
       p.x += p.dx;
       p.y += p.dy;
-      p.life += 0.003;
-      p.opacity = 0.1 + Math.sin(p.life) * 0.25;
+      p.life += 0.012;
+      p.opacity = 0.55 + Math.sin(p.life) * 0.4;
 
       if (p.x < -10) p.x = W + 10;
       else if (p.x > W + 10) p.x = -10;
@@ -198,6 +205,24 @@ function initParticles() {
           }
         }
       }
+    }
+
+    // shooting stars: one every few seconds, cheap gradient streak
+    nextMeteor -= FRAME_MS;
+    if (nextMeteor <= 0 && meteors.length < 2) { spawnMeteor(); nextMeteor = 2600 + Math.random() * 4200; }
+    for (let i = meteors.length - 1; i >= 0; i--) {
+      const m = meteors[i]; m.x += m.vx; m.y += m.vy; m.life++;
+      const fade = Math.sin(Math.min(m.life / m.max, 1) * Math.PI);
+      const tx = m.x - m.vx * 14, ty = m.y - m.vy * 14;
+      const g = ctx.createLinearGradient(m.x, m.y, tx, ty);
+      g.addColorStop(0, 'rgba(255,255,255,' + (0.95 * fade) + ')');
+      g.addColorStop(0.25, 'rgba(224,138,194,' + (0.55 * fade) + ')');
+      g.addColorStop(1, 'rgba(166,74,201,0)');
+      ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(tx, ty);
+      ctx.strokeStyle = g; ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.stroke();
+      ctx.beginPath(); ctx.arc(m.x, m.y, 2, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,255,255,' + fade + ')'; ctx.fill();
+      if (m.life >= m.max || m.x < -160 || m.x > W + 160 || m.y > H + 60) meteors.splice(i, 1);
     }
 
     requestAnimationFrame(draw);
