@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ── AOS ── */
   if (typeof AOS !== 'undefined') {
     AOS.init({
-      duration: 800,
+      duration: 550,
       once: true,
       easing: 'ease-out-cubic',
       offset: 60,
@@ -93,7 +93,7 @@ function initParticles() {
   /* On phones the canvas repaints full-screen on every frame for an effect
      that is barely visible at that size — it was the main source of the
      dropped frames while scrolling. Desktop keeps it exactly as it was. */
-  if (window.innerWidth < 900) return;
+  if (window.innerWidth < 1200) return;
 
   const isMobile = window.innerWidth < 768;
 
@@ -540,4 +540,105 @@ window.addEventListener('load', function () {
     },{threshold:.35});
     els.forEach(function(el){io.observe(el);});
   }else{els.forEach(animate);}
+})();
+
+/* OJI v19 — interactive project gallery viewer:
+   one large stage + draggable thumbnail strip + fullscreen lightbox.
+   Only the current image and its neighbours are loaded, so opening a
+   project page no longer downloads every screenshot at once. */
+(function () {
+  function build(gallery) {
+    var shots = gallery.querySelectorAll('.project-shot img');
+    if (!shots.length) return;
+    var items = Array.prototype.filter.call(shots, function (img) {
+      return !/cover\.jpg$/.test(img.getAttribute('src') || '');
+    });
+    if (!items.length) items = Array.prototype.slice.call(shots);
+    var srcs = items.map(function (img) { return img.getAttribute('src'); });
+    var alts = items.map(function (img) { return img.getAttribute('alt') || ''; });
+    var idx = 0;
+
+    var stage = document.createElement('div');
+    stage.className = 'gv-stage';
+    stage.innerHTML =
+      '<img alt="" decoding="async">' +
+      '<button type="button" class="gv-arrow gv-prev" aria-label="السابق">&#8594;</button>' +
+      '<button type="button" class="gv-arrow gv-next" aria-label="التالي">&#8592;</button>' +
+      '<span class="gv-count"></span>' +
+      '<button type="button" class="gv-open">عرض بالحجم الكامل</button>';
+    var thumbs = document.createElement('div');
+    thumbs.className = 'gv-thumbs';
+    srcs.forEach(function (src, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'gv-thumb';
+      b.setAttribute('aria-label', 'صورة ' + (i + 1));
+      b.innerHTML = '<img loading="lazy" decoding="async" src="' + src + '" alt="">';
+      b.addEventListener('click', function () { show(i); });
+      thumbs.appendChild(b);
+    });
+    gallery.appendChild(stage);
+    gallery.appendChild(thumbs);
+
+    var mainImg = stage.querySelector('img');
+    var count = stage.querySelector('.gv-count');
+    var thumbEls = thumbs.querySelectorAll('.gv-thumb');
+    var preloaded = {};
+
+    function preload(i) {
+      i = (i + srcs.length) % srcs.length;
+      if (preloaded[i]) return;
+      preloaded[i] = true;
+      var im = new Image();
+      im.decoding = 'async';
+      im.src = srcs[i];
+    }
+
+    function show(i) {
+      idx = (i + srcs.length) % srcs.length;
+      var target = idx;
+      var apply = function () {
+        if (target !== idx) return;
+        mainImg.src = srcs[target];
+        mainImg.alt = alts[target];
+        if (mainImg.complete && mainImg.naturalWidth) mainImg.classList.add('on');
+        else mainImg.onload = function () { mainImg.classList.add('on'); };
+      };
+      preload(idx);
+      apply();
+      count.textContent = (idx + 1) + ' / ' + srcs.length;
+      thumbEls.forEach(function (t, j) { t.classList.toggle('on', j === idx); });
+      var active = thumbEls[idx];
+      if (active) active.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+      preload(idx + 1);
+      preload(idx - 1);
+    }
+
+    stage.querySelector('.gv-prev').addEventListener('click', function () { show(idx - 1); });
+    stage.querySelector('.gv-next').addEventListener('click', function () { show(idx + 1); });
+
+    function openFull() {
+      var shot = items[idx];
+      if (shot) shot.click();
+    }
+    mainImg.addEventListener('click', openFull);
+    stage.querySelector('.gv-open').addEventListener('click', openFull);
+
+    var touchX = null;
+    stage.addEventListener('touchstart', function (e) { touchX = e.touches[0].clientX; }, { passive: true });
+    stage.addEventListener('touchend', function (e) {
+      if (touchX === null) return;
+      var dx = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 45) show(idx + (dx < 0 ? 1 : -1));
+      touchX = null;
+    }, { passive: true });
+
+    show(0);
+  }
+
+  function init() {
+    document.querySelectorAll('.project-gallery').forEach(build);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();

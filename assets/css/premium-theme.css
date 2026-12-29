@@ -2845,3 +2845,129 @@ a{text-decoration:none}
 .portfolio-card .portfolio-img{height:auto!important;aspect-ratio:16/10;padding:0!important;background:#0a0614}
 .portfolio-card .portfolio-img img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;border-radius:0;display:block}
 @media(max-width:700px){.portfolio-card .portfolio-img{height:auto!important;aspect-ratio:16/10}}
+
+/* ============================================================
+   OJI v19 2026-12-29f — premium cards/buttons/stats, interactive
+   gallery viewer, equal-height cards, mobile arrow gutters,
+   smoothness first (transform/opacity only, no blur repaint)
+   ============================================================ */
+
+/* --- equal-height portfolio cards, buttons on one line --- */
+.portfolio-grid{align-items:stretch}
+.portfolio-card{display:flex!important;flex-direction:column;height:100%}
+.portfolio-body{flex:1;display:flex;flex-direction:column}
+.portfolio-body p{flex:0 0 auto}
+.portfolio-stats{margin-top:auto;padding-top:.9rem}
+.portfolio-actions{margin-top:1rem!important}
+
+/* --- buttons: clean premium, no emoji needed --- */
+.btn-gallery,.btn-visit{
+  border-radius:14px!important;padding:.85rem 1.1rem!important;
+  font-size:.92rem!important;font-weight:800!important;line-height:1.4;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease,border-color .18s ease!important;
+  will-change:auto}
+.btn-visit{
+  background:linear-gradient(135deg,#a855f7,#7e3c83 55%,#5b21b6)!important;
+  color:#fff!important;border:1px solid rgba(216,180,254,.45)!important;
+  box-shadow:0 10px 26px rgba(126,60,131,.38),inset 0 1px 0 rgba(255,255,255,.22)!important}
+.btn-visit:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(126,60,131,.5),inset 0 1px 0 rgba(255,255,255,.25)!important}
+.btn-visit:active{transform:translateY(0)}
+.btn-gallery{
+  background:rgba(168,85,247,.08)!important;color:#e9d5ff!important;
+  border:1px solid rgba(192,132,252,.35)!important;box-shadow:none!important}
+.btn-gallery:hover{background:rgba(168,85,247,.16)!important;border-color:rgba(192,132,252,.6)!important;transform:translateY(-2px)}
+.btn-gallery:active{transform:translateY(0)}
+.portfolio-actions .btn-gallery,.portfolio-actions .btn-visit{flex:1 1 0;min-width:0;text-align:center;white-space:nowrap}
+.project-hero-actions{max-width:460px}
+.project-hero-actions .btn-visit{width:100%;padding:1rem 1.4rem!important;font-size:1rem!important}
+.project-files .btn-gallery{white-space:normal}
+
+/* --- stats: refined glass, gradient numbers, no side gap --- */
+.stats-bar .stat-item{
+  background:linear-gradient(165deg,rgba(88,28,135,.34),rgba(24,10,44,.66) 60%,rgba(10,10,18,.8))!important;
+  border:1px solid rgba(192,132,252,.26)!important;border-radius:18px!important;
+  box-shadow:0 12px 30px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.07)!important}
+.stats-bar .stat-item::after{display:none}
+.stats-bar .stat-num{
+  background:linear-gradient(92deg,#fff 20%,#e9d5ff 55%,#c084fc);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#fff}
+.stats-bar .stat-label{color:#cdb4ea!important}
+/* 4 stats (portfolio header): 4 across desktop, 2x2 phone — never 3+1 */
+@media(max-width:700px){
+  .stats-bar-inner:has(>.stat-item:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .stats-bar-inner:has(>.stat-item:nth-child(4)) .stat-num{font-size:1.5rem!important}
+  .stats-bar-inner:has(>.stat-item:nth-child(4)) .stat-label{font-size:.8rem!important}
+}
+
+/* --- hero/section spacing: no dead gap under description --- */
+.page-hero{padding-top:152px!important;padding-bottom:34px!important}
+.stats-bar{padding-top:18px!important}
+@media(max-width:700px){
+  .page-hero{padding-top:104px!important;padding-bottom:18px!important}
+  .page-hero p{margin-bottom:.6rem!important}
+  .project-hero-actions{margin-top:1rem!important}
+  .stats-bar{padding-top:12px!important}
+  .section{padding-top:2.2rem!important;padding-bottom:2.2rem!important}
+}
+
+/* --- interactive gallery viewer (replaces stacked images) --- */
+.project-gallery{display:block!important;max-width:980px;margin:0 auto}
+.project-gallery .project-shot{display:none!important}
+.gv-stage{position:relative;border-radius:20px;overflow:hidden;border:1px solid rgba(192,132,252,.28);
+  background:radial-gradient(120% 130% at 50% 20%,#1b0f30,#07030f 75%);
+  aspect-ratio:16/10;box-shadow:0 22px 54px rgba(0,0,0,.45)}
+.gv-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;
+  opacity:0;transition:opacity .28s ease;cursor:zoom-in}
+.gv-stage img.on{opacity:1}
+.gv-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:46px;height:46px;border-radius:50%;
+  border:1px solid rgba(216,180,254,.5);background:rgba(16,6,30,.72);color:#f3e8ff;font-size:1.25rem;line-height:1;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  transition:background .18s ease,transform .18s ease}
+.gv-arrow:hover{background:rgba(88,28,135,.85)}
+.gv-arrow:active{transform:translateY(-50%) scale(.94)}
+.gv-prev{right:14px}.gv-next{left:14px}
+.gv-count{direction:ltr;position:absolute;bottom:12px;inset-inline-start:14px;z-index:3;background:rgba(10,4,22,.72);
+  color:#e9d5ff;font-size:.8rem;font-weight:700;padding:.3rem .8rem;border-radius:999px;
+  border:1px solid rgba(192,132,252,.35);font-variant-numeric:tabular-nums}
+.gv-open{position:absolute;bottom:12px;inset-inline-end:14px;z-index:3;background:rgba(10,4,22,.72);
+  color:#e9d5ff;font-size:.8rem;font-weight:700;padding:.42rem .95rem;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(192,132,252,.35);font-family:inherit}
+.gv-open:hover{background:rgba(88,28,135,.85)}
+.gv-thumbs{display:flex;gap:.6rem;overflow-x:auto;padding:.85rem .15rem .35rem;scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-snap-type:x proximity}
+.gv-thumbs::-webkit-scrollbar{display:none}
+.gv-thumb{flex:0 0 92px;height:64px;border-radius:12px;overflow:hidden;border:2px solid transparent;
+  padding:0;background:#120826;cursor:pointer;scroll-snap-align:center;opacity:.62;
+  transition:opacity .18s ease,border-color .18s ease}
+.gv-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.gv-thumb.on{border-color:#c084fc;opacity:1}
+.gv-thumb:hover{opacity:1}
+@media(max-width:700px){
+  .gv-stage{aspect-ratio:4/3;border-radius:16px}
+  .gv-arrow{width:40px;height:40px;font-size:1.1rem}
+  .gv-prev{right:8px}.gv-next{left:8px}
+  .gv-thumb{flex-basis:76px;height:54px}
+}
+
+/* --- lightbox: fast, full image, light motion --- */
+.gallery-modal{transition:opacity .22s ease}
+.gallery-main-img img{object-fit:contain!important;max-height:72vh}
+.gallery-thumb img{object-fit:cover}
+
+/* --- mobile portfolio carousel: arrows in gutters, never over card --- */
+@media(max-width:700px){
+  .carousel-wrap>.portfolio-grid{padding-inline:3.35rem!important;scroll-padding-inline:3.35rem!important}
+  .carousel-arrow{width:36px;height:36px;top:104px;background:rgba(16,6,30,.88)}
+  .carousel-prev{right:.3rem}.carousel-next{left:.3rem}
+  .portfolio-actions .btn-gallery,.portfolio-actions .btn-visit{font-size:.8rem!important;padding:.78rem .25rem!important}
+}
+
+/* --- smoothness: kill repaint-heavy effects on scroll paths --- */
+.bg-aurora{will-change:auto}
+.portfolio-card,.stat-item,.project-work li{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.portfolio-card:hover .portfolio-img img{transform:none}
+@media(hover:hover) and (pointer:fine){
+  .portfolio-card:hover{transform:translateY(-4px)}
+}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.gv-stage img{transition:none}}
