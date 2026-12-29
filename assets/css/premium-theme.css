@@ -3066,3 +3066,8 @@ html{scroll-behavior:smooth}
 .pkg-features li.not-included,.pkg-features-list li.not-included{color:var(--text-subtle)}
 .pkg-features li.not-included span,.pkg-features-list li.not-included span{text-decoration:line-through;text-decoration-thickness:1px;opacity:.6}
 .pkg-features li.not-included::before,.pkg-features-list li.not-included::before{content:'✕';background:none;color:#f87171;font-size:.8rem;font-weight:700;text-align:center;line-height:16px}
+
+/* OJI v32 — campaign line: one tidy line, budget note as soft pill (not excluded/stacked) */
+.campaign-line{display:inline-flex;align-items:center;flex-wrap:wrap;gap:.35rem .6rem;line-height:1.7}
+.budget-note{display:inline-flex;align-items:center;padding:.14rem .65rem;border-radius:999px;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.35);color:#fcd34d;font-size:.74rem;font-weight:700;white-space:nowrap;line-height:1.6}
+.q-pkg-features li.campaign-feat{display:flex;align-items:flex-start;gap:.55rem}
